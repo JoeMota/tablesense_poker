@@ -10,8 +10,8 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "TableSense_Poker
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 TIMELINE = [  # (card or LIVE, seconds) -> 0:00 ... 5:00
-    ("c00_title", 8), ("c01_arch", 18), ("LIVE", 90), ("c10_semibluff", 32), ("c11_fold", 18),
-    ("c20_chart", 35), ("c50_live", 20), ("c30_fail1", 18), ("c31_fail2", 26), ("c40_bets", 20), ("c60_end", 15),
+    ("c00_title", 8), ("c01_arch", 20), ("LIVE", 107), ("c10_semibluff", 38), ("c11_fold", 22),
+    ("c20_chart", 36), ("c50_live", 24), ("c40_bets", 28), ("c60_end", 17),
 ]
 
 

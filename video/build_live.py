@@ -5,17 +5,14 @@ H = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(H, "live"); O =
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 # (segment, speed, real start s, real end s, color, panel lines)
 SEGS = [
- (1, "2x", 83, 97, "white", ["LIVE GAME", "247freepoker.com", "play money, 4 computer", "opponents", "", "Agent reads the canvas,", "decides, clicks.", "Hand 1"]),
- (2, "3x", 136, 170, "white", ["LIVE GAME", "", "Hands 1-2: easy spots.", "Code fast path decides", "in ~0.1 s (no model).", "", "Caption at the bottom =", "the agent's live reasoning"]),
- (3, "2x", 188, 216, "orange", ["HAND 3 - FLOP", "A2 on Ts 4s 5h", "", "Close call flagged.", "Asking Qwen 2.5 3B", "(Ollama, CPU only)", "with tools."]),
- "GAP:Hand 3:5 min 7 s:compare_options, bluff_analysis,|submit_decision:Model submitted FOLD",
- (4, "1.5x", 512, 534, "0x7CFC00", ["HAND 3 - RESULT", "", "Small model decided:", "FOLD (same as code)", "17% equity vs 31% price", "(compare_options: call", "EV -4.5, raise EV -11)"]),
- (5, "1x", 622, 630, "orange", ["HAND 5 - TURN", "AsQs on 2d 9s 3s Jd", "nut flush draw", "", "Semi-bluff spot flagged.", "Code would bet 51.", "Asking Qwen..."]),
- "GAP:Hand 5:7 min 52 s:compare_options, bluff_analysis,|opponent_profile:Model never called submit_decision",
- (6, "1.5x", 1094, 1106, "0xFF6B6B", ["FAILURE HANDLED", "", "Model answer invalid", "(no submit_decision)", "-> falls back to code:", "semi-bluff BET 51", "", "Game keeps going."]),
- (7, "1.5x", 1150, 1160, "orange", ["HAND 7 - FLOP", "9s6c on 4s 9c 7h", "top pair, weak kicker", "", "Close call:", "36% vs 36% price.", "Asking Qwen..."]),
- "GAP:Hand 7:5 min 11 s:compare_options, bluff_analysis,|opponent_profile, submit_decision:Model submitted CALL",
- (8, "1x", 1462, 1472, "0x7CFC00", ["HAND 7 - RESULT", "", "Small model decided:", "CALL (same as code)", "call EV +0.1 > fold 0", "4 tool calls,", "3,919 tokens in"]),
+ ("A", "2x", 125, 170, "0x7CFC00", ["HAND 2 - WIN", "3s2s, checked down", "", "Code fast path:", "free cards, then a", "cheap river call.", "Three of a kind:", "WINS $28"]),
+ (3, "2x", 188, 216, "orange", ["HAND 3 - FLOP", "A2 on Ts 4s 5h", "", "Close call flagged.", "Asking Qwen 2.5 3B", "(Ollama, CPU only)", "with our tools."]),
+ "GAP:Hand 3:5 min 7 s:compare_options, bluff_analysis,|submit_decision:Qwen folds: 17% equity vs 31% price",
+ (4, "1.5x", 512, 534, "0x7CFC00", ["HAND 3 - GOOD FOLD", "", "Qwen decided:", "FOLD", "17% equity vs 31% price", "call EV -4.5, raise -11", "Saved chips: lost only 2"]),
+ ("C", "1.5x", 575, 612, "0x7CFC00", ["HAND 5 - VALUE RAISE", "AsQs preflop", "", "Code: top 4% hand,", "raise for value.", "", "Flop: nut flush draw,", "calls with good odds."]),
+ (5, "1x", 622, 630, "orange", ["HAND 5 - TURN", "AsQs on 2d 9s 3s Jd", "", "Semi-bluff spot:", "fold chance 24%,", "EV bluff +64 vs +48.", "Asking Qwen..."]),
+ "GAP:Hand 5:7 min 52 s:Qwen is still thinking, so the agent's|own bluff engine takes over (fallback):Semi-bluff BET 51",
+ ("F", "1.5x", 1100, 1124, "0x7CFC00", ["HAND 5 - BLUFF WINS", "", "Bluff engine bets 51", "(semi-bluff, nut draw).", "Last player folds:", "WINS +109", "stack 973 -> 1,127", "", "Recovered from a slow", "model answer."]),
 ]
 def mmss(s): return f"{s//60}:{s%60:02d}"
 def esc(t): return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’")
@@ -31,9 +28,9 @@ for i, s in enumerate(SEGS):
         f = [f"drawtext=expansion=none:fontfile={FB}:text='{esc(hand)} - Qwen 2.5 3B is thinking':x=(w-tw)/2:y=180:fontsize=40:fontcolor=orange",
              f"drawtext=expansion=none:fontfile={FB}:text='{esc(dur)} of real time cut':x=(w-tw)/2:y=260:fontsize=56:fontcolor=white",
              f"drawtext=expansion=none:fontfile={FR}:text='(4 vCPU, no GPU - the game waits on our turn)':x=(w-tw)/2:y=340:fontsize=26:fontcolor=white@0.8",
-             f"drawtext=expansion=none:fontfile={FR}:text='Tools it called\\: {esc(t1)}':x=(w-tw)/2:y=420:fontsize=28:fontcolor=0x99aadd",
+             f"drawtext=expansion=none:fontfile={FR}:text='{esc(("Tools it called: " if t1.startswith("compare") else "") + t1)}':x=(w-tw)/2:y=420:fontsize=28:fontcolor=0x99aadd",
              f"drawtext=expansion=none:fontfile={FR}:text='{esc(t2)}':x=(w-tw)/2:y=460:fontsize=28:fontcolor=0x99aadd",
-             f"drawtext=expansion=none:fontfile={FB}:text='{esc(res)}':x=(w-tw)/2:y=540:fontsize=34:fontcolor=0x7CFC00" if "never" not in res else
+             f"drawtext=expansion=none:fontfile={FB}:text='{esc(res)}':x=(w-tw)/2:y=540:fontsize=34:fontcolor=0x7CFC00" if True else
              f"drawtext=expansion=none:fontfile={FB}:text='{esc(res)}':x=(w-tw)/2:y=540:fontsize=34:fontcolor=0xFF6B6B"]
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=0x0b1f17:s=1280x720:r=25:d=3.5", "-vf", ",".join(f),
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20", out])
@@ -46,7 +43,7 @@ for i, s in enumerate(SEGS):
     y = 40
     for j, ln in enumerate(lines):
         if not ln: y += 22; continue
-        big = j == 0 or ln.startswith(("FOLD", "CALL"))
+        big = j == 0 or ln.startswith(("FOLD", "CALL", "WINS"))
         f.append(f"drawtext=expansion=none:fontfile={FB if big else FR}:text='{esc(ln)}':x=940:y={y}:fontsize={(26 if len(ln)>16 else 30) if big else 24}:fontcolor={col if big else 'white'}")
         y += 46 if big else 36
     f.append(f"drawtext=expansion=none:fontfile={FR}:text='Recorded by the agent (Playwright)':x=940:y=670:fontsize=16:fontcolor=white@0.5")

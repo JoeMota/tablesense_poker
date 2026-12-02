@@ -31,6 +31,8 @@ up, and the video labels each clip with its speed and real clock time. The real 
 
 ## Rehearsal notes
 
+* Presentation order: graded slides 1-3 (about 2:40) → this 5:00 video → backup slides 4-6 (metrics, agentic flow, the 22 tools) for Q&A.
+
 * The video lasts 5:00. With three slides at about 2:50, the total stays under 8 minutes.
 * If you go over time, trim the 2:28-2:46 segment (the model overruling the code) first.
 * Say the real runtimes out loud: 28 s for the logged simulator call (8 vCPU VM), and 5 to 8 minutes per model call in the recorded live game (4-vCPU Cloud Shell, shared with other jobs). The recorded live game ran about 25 minutes for 8 hands; the on-screen top bar shows the real clock for every clip.

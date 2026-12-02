@@ -1,4 +1,5 @@
-// Builds the 3-slide capstone deck. Numbers come from numbers.json (measured results).
+// Builds the capstone deck: 3 graded slides (simple, rubric order) + 3 backup slides for after the video.
+// Numbers come from numbers.json (measured results).
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js");
@@ -10,6 +11,17 @@ const THEME = {
             accent1: "0B6E4F", accent2: "C62828", accent3: "E0A526", accent4: "5C6B66",
             accent5: "2E7D32", accent6: "8D9A95", hlink: "0B6E4F", folHlink: "5C6B66" },
 };
+const K = THEME.colors;
+
+const REFS = "REFERENCES: Brown & Sandholm, Superhuman AI for heads-up no-limit poker: Libratus beats top professionals, Science 2018. " +
+  "Brown & Sandholm, Superhuman AI for multiplayer poker (Pluribus), Science 2019. " +
+  "Zhuang et al., PokerBench: Training Large Language Models to become Professional Poker Players, AAAI 2025. " +
+  "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023. " +
+  "Qwen Team, Qwen2.5 Technical Report, 2024. Meta, Llama 3.2 model card, 2024.";
+const AI = "AI ASSISTANCE: code, tests, analysis scripts, README and these slides were written with help from Claude (Anthropic); " +
+  "the team reviewed, ran and tested everything. The decision model inside the agent is Qwen 2.5 3B via Ollama.";
+const REUSED = "REUSED SOFTWARE AND MODELS: Ollama, Qwen2.5-3B-Instruct (Apache 2.0), Llama 3.2 3B (Llama 3.2 Community License), " +
+  "LangGraph and LangChain Core, Playwright, eval7, treys, matplotlib. Game: 247freepoker.com, free play chips, computer opponents.";
 
 (async () => {
   const pres = new pptxgen();
@@ -18,180 +30,202 @@ const THEME = {
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
 
-  pres.defineSlideMaster({ title: "DARK_TITLE", background: { color: THEME.colors.dk2 },
+  pres.defineSlideMaster({ title: "DARK_TITLE", background: { color: K.dk2 },
+    objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.9, w: 6.4, h: 1.0, fontSize: 40, bold: true,
+      color: C.background1, valign: "top", fontFace: THEME.headFontFace }, text: "" } }] });
+  pres.defineSlideMaster({ title: "LIGHT_CONTENT", background: { color: K.lt1 },
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.45, w: 6.5, h: 1.9, fontSize: 28, bold: true,
-          color: C.background1, valign: "top", fontFace: THEME.headFontFace }, text: "" } },
-    ] });
-  pres.defineSlideMaster({ title: "LIGHT_CONTENT", background: { color: THEME.colors.lt1 },
+      { rect: { x: 0, y: 0, w: 10, h: 0.08, fill: { color: K.accent1 } } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.65, fontSize: 26, bold: true,
+        color: C.text2, valign: "middle", fontFace: THEME.headFontFace }, text: "" } }],
+    slideNumber: { x: 9.3, y: 5.25, fontSize: 10, color: C.accent4 } });
+  pres.defineSlideMaster({ title: "BACKUP", background: { color: K.lt2 },
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.6, fontSize: 20, bold: true,
-          color: C.text2, valign: "middle", fontFace: THEME.headFontFace }, text: "" } },
-    ], slideNumber: { x: 9.3, y: 5.25, fontSize: 10, color: C.accent4 } });
+      { rect: { x: 0, y: 0, w: 10, h: 0.08, fill: { color: K.accent3 } } },
+      { text: { text: "BACKUP · after the video", options: { x: 7.3, y: 5.2, w: 2.4, h: 0.3, fontSize: 10, color: K.accent4, align: "right" } } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.65, fontSize: 26, bold: true,
+        color: C.text2, valign: "middle", fontFace: THEME.headFontFace }, text: "" } }] });
 
-  // ---------------------------------------------------------------- slide 1: title
-  pres.addSection({ title: "Title" });
-  const s1 = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Title" });
-  s1.addText("TableSense Poker: a small offline model that plays, bluffs and explains every bet",
-    { placeholder: "title", align: "left", fontSize: 28 });
-  s1.addText([
-    { text: "[Team name]", options: { bold: true, breakLine: true } },
-    { text: "[Member full name 1] · [Member full name 2] · [Member full name 3]", options: {} },
-  ], { x: 0.5, y: 2.25, w: 6.4, h: 0.8, fontSize: 15, color: C.background1, isTextBox: true, margin: 0 });
-  s1.addText([
-    { text: "The problem: ", options: { bold: true, color: C.accent3 } },
-    { text: "strong poker bots are opaque solvers that need big compute, and chat models can't count chips. " +
-      "Can a 3-billion-parameter model, running offline on a CPU, make legal, explainable decisions " +
-      "in a real browser game in real time?", options: { color: C.background1 } },
-  ], { x: 0.5, y: 3.2, w: 6.4, h: 1.5, fontSize: 14, isTextBox: true, margin: 0, valign: "top" });
-  s1.addText("CS 4390 / 5390 Agentic AI · Capstone · December 2, 2026",
-    { x: 0.5, y: 5.0, w: 6.4, h: 0.3, fontSize: 11, color: C.accent6, isTextBox: true, margin: 0 });
-  // card motif: two playing cards
-  const card = (x, y, rot, rank, suit, red) => {
+  const box = (s, x, y, w, h, fill, line) => s.addShape(pres.shapes.ROUNDED_RECTANGLE,
+    { x, y, w, h, rectRadius: 0.08, fill: { color: fill }, line: { color: line || fill, width: 1 } });
+  const txt = (s, t, o) => s.addText(t, Object.assign({ isTextBox: true, margin: 0, color: C.text1, valign: "top" }, o));
+
+  // ============================================================ 1. title, team, problem
+  pres.addSection({ title: "Graded slides" });
+  const s1 = pres.addSlide({ masterName: "DARK_TITLE" });
+  s1.addText("TableSense Poker", { placeholder: "title", align: "left" });
+  txt(s1, "A small offline AI that plays real online poker, bluffs, and explains every bet",
+    { x: 0.6, y: 1.75, w: 6.3, h: 0.8, fontSize: 18, color: C.background1 });
+  txt(s1, [{ text: "[Team name]", options: { bold: true, breakLine: true } },
+           { text: "[Member 1] · [Member 2] · [Member 3]", options: {} }],
+    { x: 0.6, y: 2.75, w: 6.3, h: 0.7, fontSize: 15, color: C.background1 });
+  s1.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 3.7, w: 0.06, h: 0.9, fill: { color: K.accent3 }, line: { color: K.accent3 } });
+  txt(s1, [{ text: "Problem", options: { bold: true, color: C.accent3, breakLine: true } },
+           { text: "Poker bots are black boxes that need big compute. Can a 3B model on a plain CPU play a live game legally and explain itself?", options: {} }],
+    { x: 0.8, y: 3.7, w: 6.0, h: 1.0, fontSize: 14, color: C.background1 });
+  const card = (x, y, rot, rank, suit) => {
     s1.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.35, h: 1.9, rectRadius: 0.12, rotate: rot,
-      fill: { color: THEME.colors.lt1 }, line: { color: THEME.colors.accent6, width: 1 },
-      shadow: { type: "outer", color: "000000", blur: 8, offset: 3, angle: 45, opacity: 0.35 }, objectName: "card " + rank });
+      fill: { color: K.lt1 }, line: { color: K.accent6, width: 1 },
+      shadow: { type: "outer", color: "000000", blur: 8, offset: 3, angle: 45, opacity: 0.35 } });
     s1.addText([{ text: rank, options: { breakLine: true } }, { text: suit, options: {} }],
       { x, y, w: 1.35, h: 1.9, rotate: rot, align: "center", valign: "middle", fontSize: 34, bold: true,
-        color: red ? C.accent2 : C.text1, isTextBox: true, fontFace: THEME.headFontFace });
+        color: C.text1, isTextBox: true, fontFace: THEME.headFontFace });
   };
-  card(7.35, 1.2, -9, "A", "♣", false);
-  card(8.25, 1.35, 8, "T", "♠", false);
-  s1.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.1, y: 3.75, w: 2.6, h: 0.6, rectRadius: 0.3, fill: { color: THEME.colors.accent1 },
-    line: { color: THEME.colors.accent3, width: 2 }, objectName: "chip" });
-  s1.addText("Qwen 2.5 3B · CPU · offline", { x: 7.1, y: 3.75, w: 2.6, h: 0.6, align: "center", valign: "middle",
+  card(7.35, 1.1, -9, "A", "♣"); card(8.25, 1.25, 8, "T", "♠");
+  s1.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.1, y: 3.65, w: 2.6, h: 0.55, rectRadius: 0.27,
+    fill: { color: K.accent1 }, line: { color: K.accent3, width: 2 } });
+  s1.addText("Qwen 2.5 3B · CPU · offline", { x: 7.1, y: 3.65, w: 2.6, h: 0.55, align: "center", valign: "middle",
     fontSize: 12, bold: true, color: C.background1, isTextBox: true });
-  s1.addNotes(
-    "SPEAKER (about 50 s): We built TableSense Poker, an agent that plays No-Limit Hold'em on a public " +
-    "play-money site (247freepoker.com, computer opponents only) by reading the game canvas and clicking like a person. " +
-    "Hard decisions go to a small local model, Qwen 2.5 3B, that runs offline on a CPU and uses poker tools. " +
-    "Every bet and bluff is logged with the tools used, the reason and the outcome.\n\n" +
-    "WHY A SMALL MODEL: the agent has to run next to the browser with no API cost and no data leaving the machine " +
-    "(offline and private), on ordinary CPU hardware (Google Cloud e2-standard-8 and Cloud Shell, 4 vCPU; no GPU). " +
-    "Tradeoff: weaker reasoning and 23 s to several minutes per model call, which we handle with tools, gating and validation (slide 2).\n\n" +
-    "REFERENCES: Brown & Sandholm, Superhuman AI for heads-up no-limit poker: Libratus beats top professionals, Science 2018. " +
-    "Brown & Sandholm, Superhuman AI for multiplayer poker (Pluribus), Science 2019. " +
-    "Zhuang et al., PokerBench: Training Large Language Models to become Professional Poker Players, AAAI 2025. " +
-    "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023. " +
-    "Qwen Team, Qwen2.5 Technical Report, 2024. Meta, Llama 3.2 model card, 2024.\n\n" +
-    "AI ASSISTANCE: code, tests, analysis scripts, README and these slides were written with help from Claude (Anthropic); " +
-    "the team reviewed, ran and tested everything. The decision model in the agent is Qwen 2.5 3B via Ollama.");
+  txt(s1, "CS 4390 / 5390 Agentic AI · Capstone · December 2, 2026", { x: 0.6, y: 5.0, w: 6.4, h: 0.3, fontSize: 11, color: C.accent6 });
+  s1.addNotes("SPEAKER (about 40 s): We built TableSense Poker, an agent that plays No-Limit Hold'em on a public play-money site " +
+    "(247freepoker.com, computer opponents only) by reading the game canvas and clicking like a person. Hard decisions go to a small " +
+    "local model, Qwen 2.5 3B, that runs offline on a CPU and uses poker tools we wrote. Every bet and bluff is logged with the tools " +
+    "used, the reason and the outcome.\n\nWHY A SMALL MODEL: no API cost, no data leaves the machine, runs on ordinary CPU hardware " +
+    "(Google Cloud e2-standard-8 and Cloud Shell, 4 vCPU, no GPU). Tradeoff: weaker reasoning and slow calls, handled with tools, " +
+    "gating and answer checks.\n\n" + REFS + "\n\n" + AI);
 
-  // ---------------------------------------------------------------- slide 2: objective, example, hardest part
-  pres.addSection({ title: "What it does" });
-  const s2 = pres.addSlide({ masterName: "LIGHT_CONTENT", sectionTitle: "What it does" });
-  s2.addText("Code plays routine hands; a 3B model decides close calls", { placeholder: "title", align: "left" });
-  s2.addText([
-    { text: "Objective: ", options: { bold: true, color: C.text2 } },
-    { text: "an offline agent that plays a real poker site and explains each bet.  ", options: {} },
-    { text: "User: ", options: { bold: true, color: C.text2 } },
-    { text: "students and researchers who want to inspect how an agent bets and bluffs.", options: {} },
-  ], { x: 0.5, y: 0.9, w: 9.0, h: 0.45, fontSize: 13, isTextBox: true, margin: 0, color: C.text1 });
-
-  // input -> output flow (4 steps)
-  const steps = [
-    ["Input", "Turn, A♣T♠ on 7♦8♣K♠9♣, pot 120. Code flags a semi-bluff spot"],
-    ["compare_options", "bet ½ pot EV +20.9 vs check +20.7"],
-    ["bluff_analysis +\nopponent_profile", "fold equity 32% vs break-even 25%; Rocky is a rock"],
-    ["Output", "Qwen bets 40 (semi-bluff). Rocky folds: +60 chips"],
+  // ============================================================ 2. objective, user, flow, example, challenge, limitation
+  const s2 = pres.addSlide({ masterName: "LIGHT_CONTENT" });
+  s2.addText("How it works", { placeholder: "title", align: "left" });
+  txt(s2, [{ text: "Objective  ", options: { bold: true, color: C.accent1 } },
+           { text: "an offline agent that plays a real poker site and explains each bet", options: { breakLine: true } },
+           { text: "User  ", options: { bold: true, color: C.accent1 } },
+           { text: "students and researchers who want to see how an agent bets and bluffs", options: {} }],
+    { x: 0.5, y: 0.95, w: 9, h: 0.6, fontSize: 14 });
+  const flow = [["See", "read the game\nfrom the page"], ["Code", "routine move\nin 0.1 s"], ["Close call?", "ask Qwen 2.5 3B\nwith our tools"],
+                ["Check", "legal? bluff veto?\nrisk limits"], ["Act + log", "click, record\nwhy and result"]];
+  flow.forEach((f, i) => {
+    const x = 0.5 + i * 1.86, hot = i === 2;
+    box(s2, x, 1.75, 1.6, 1.05, hot ? K.accent1 : K.lt2);
+    txt(s2, [{ text: f[0], options: { bold: true, fontSize: 15, breakLine: true } }, { text: f[1], options: { fontSize: 11 } }],
+      { x: x + 0.05, y: 1.82, w: 1.5, h: 0.95, align: "center", color: hot ? C.background1 : C.text1 });
+    if (i < 4) txt(s2, "›", { x: x + 1.6, y: 2.0, w: 0.26, h: 0.5, fontSize: 26, bold: true, color: C.accent2, align: "center" });
+  });
+  const cards = [
+    ["Example", K.accent1, "In: A♣T♠, straight draw, tight opponent.\nTools: bet EV +20.9 > check; fold chance 32% > 25% needed.\nOut: Qwen bets 40, opponent folds, +60."],
+    ["Hardest part", "9A6B00", `Making a 3B model answer legally. At first only ${N.tools_raw_valid}% of its answers were legal; with tools and answer checks, ${N.tools_fix_valid}%.`],
+    ["Limitation", K.accent2, "Slow on CPU (5-8 min per call live). It trusts its tools too much, so we added a bluff veto."],
   ];
-  steps.forEach((st, i) => {
-    const x = 0.5 + i * 2.28;
-    s2.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.45, w: 2.05, h: 1.35, rectRadius: 0.1,
-      fill: { color: i === 3 ? THEME.colors.accent1 : THEME.colors.lt2 }, line: { color: THEME.colors.lt2, width: 0.5 },
-      objectName: "step " + (i + 1) });
-    s2.addText([{ text: st[0], options: { bold: true, breakLine: true, fontSize: 13 } },
-                { text: st[1], options: { fontSize: 11 } }],
-      { x: x + 0.08, y: 1.5, w: 1.9, h: 1.25, valign: "top", isTextBox: true, margin: 2,
-        color: i === 3 ? C.background1 : C.text1 });
-    if (i < 3) s2.addText("›", { x: x + 2.04, y: 1.85, w: 0.25, h: 0.5, fontSize: 24, bold: true, color: C.accent2,
-      align: "center", isTextBox: true, margin: 0 });
+  cards.forEach((c, i) => {
+    const x = 0.5 + i * 3.05;
+    box(s2, x, 3.1, 2.85, 1.95, K.lt1, "D5DDD9");
+    s2.addShape(pres.shapes.RECTANGLE, { x, y: 3.1, w: 2.85, h: 0.07, fill: { color: c[1] }, line: { color: c[1] } });
+    txt(s2, [{ text: c[0], options: { bold: true, fontSize: 15, color: c[1], breakLine: true } },
+             { text: c[2], options: { fontSize: 12 } }], { x: x + 0.15, y: 3.3, w: 2.55, h: 1.7, paraSpaceAfter: 4 });
   });
+  s2.addNotes("SPEAKER (about 70 s): Objective and user as on the slide. The flow, left to right: the agent reads the table from the page; " +
+    "code makes routine moves in a tenth of a second; only close calls (7-11% of decisions) go to Qwen, which calls our tools instead of " +
+    "doing the maths; every answer is checked (legal move, bluff veto, risk limits) before it clicks; everything is logged.\n" +
+    "Example: a logged Qwen hand (simulated table, seed 11, hand 145). Hardest part: in the first cloud run only 40% of Qwen's answers " +
+    "were legal (it typed option names like raise_0.5pot); mapping and checking answers raised that to 92%, and the code's move is the " +
+    "fallback, so the agent never clicks an illegal action. Limitation: 23 s per call on 8 vCPU, 5-8 minutes on busy 4-vCPU Cloud Shell; " +
+    "told to trust the bluff tool, Qwen bluffed 3 of 3 times (-1,606 chips), which led to the bluff veto.\n\n" +
+    "Then play the 5-minute video.\n\nSOURCES: results/gcp and results/pass2 in the source ZIP.");
 
-  // chart: best-EV pick by approach
-  s2.addChart(pres.charts.BAR, [{ name: "Picks the best-EV option (%)",
-      labels: ["Code alone", `Qwen, no tools (${N.notools_valid}% legal)`, `Qwen + tools (${N.tools_raw_valid}% legal)`, `Qwen + tools + fix (${N.tools_fix_valid}% legal)`],
+  // ============================================================ 3. contributions: built vs reused, roles
+  const s3 = pres.addSlide({ masterName: "LIGHT_CONTENT" });
+  s3.addText("What we built and what we reused", { placeholder: "title", align: "left" });
+  box(s3, 0.5, 1.05, 5.6, 2.95, K.lt2);
+  txt(s3, "We built", { x: 0.7, y: 1.15, w: 5, h: 0.35, fontSize: 16, bold: true, color: C.accent1 });
+  const built = ["Browser eyes + hands for a canvas game", "LangGraph agent with a code fast path", "22 poker tools the model can call",
+                 "Bluff engine + bluff veto", "Answer check and repair (40% → 92% legal)", "Logging + analysis of every bet and bluff"];
+  built.forEach((b, i) => {
+    const x = 0.7 + (i % 2) * 2.7, y = 1.6 + Math.floor(i / 2) * 0.78;
+    box(s3, x, y, 2.55, 0.65, K.lt1, "CFD8D4");
+    txt(s3, b, { x: x + 0.1, y: y + 0.05, w: 2.35, h: 0.55, fontSize: 11.5, valign: "middle" });
+  });
+  box(s3, 6.3, 1.05, 3.2, 1.45, K.lt1, K.accent6);
+  txt(s3, [{ text: "Reused", options: { bold: true, fontSize: 16, color: C.accent4, breakLine: true } },
+           { text: "Qwen 2.5 3B, Llama 3.2 3B, Ollama, LangGraph, Playwright, eval7, treys. Game: 247freepoker.com (play money).", options: { fontSize: 11.5 } }],
+    { x: 6.45, y: 1.15, w: 2.9, h: 1.3 });
+  box(s3, 6.3, 2.6, 3.2, 1.4, K.dk2);
+  txt(s3, [{ text: "vs. existing work", options: { bold: true, fontSize: 14, color: C.accent3, breakLine: true } },
+           { text: "Solver bots (Libratus, Pluribus) need big compute and don't explain. LLM poker studies (PokerBench) find models weak alone. We add tools + checks to a 3B model on a CPU.", options: { fontSize: 11 } }],
+    { x: 6.45, y: 2.68, w: 2.9, h: 1.3, color: C.background1 });
+  txt(s3, "Who did what", { x: 0.5, y: 4.2, w: 9, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
+  [["[Member 1]", "[e.g. browser perception and clicking]"], ["[Member 2]", "[e.g. agent graph, tools, bluff engine]"],
+   ["[Member 3]", "[e.g. cloud runs, benchmark, analysis]"]].forEach((m, i) =>
+    txt(s3, [{ text: m[0], options: { bold: true, breakLine: true } }, { text: m[1], options: {} }],
+      { x: 0.5 + i * 3.05, y: 4.52, w: 2.85, h: 0.6, fontSize: 11.5 }));
+  s3.addNotes("SPEAKER (about 50 s): Say what is new versus reused. Each member states their own part (fill in the placeholders).\n\n" +
+    `EVIDENCE: Qwen + tools + answer fix agreed with the EV tool on ${N.tools_fix_best}% of ${N.spots} close-call spots, vs ${N.code_best}% for the code's first guess and ` +
+    `${N.notools_best}% for Qwen without tools. Live 247freepoker.com, Qwen agent: ${N.live_hands} hands, ${N.live_net}, no illegal action.\n\n` +
+    REUSED + "\n\n" + REFS + "\n\n" + AI);
+
+  // ============================================================ backup A1: metrics
+  pres.addSection({ title: "Backup (after the video)" });
+  const b1 = pres.addSlide({ masterName: "BACKUP" });
+  b1.addText("Metrics: do the tools matter?", { placeholder: "title", align: "left" });
+  b1.addChart(pres.charts.BAR, [{ name: "Picks the best-EV option (%)",
+      labels: ["Code alone", "Qwen, no tools", "Qwen + tools", "Qwen + tools + fix"],
       values: [N.code_best, N.notools_best, N.tools_raw_best, N.tools_fix_best] }],
-    { x: 0.4, y: 2.95, w: 4.6, h: 2.35, barDir: "bar", chartColors: [THEME.colors.accent4, THEME.colors.accent2,
-      THEME.colors.accent6, THEME.colors.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10,
-      dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0\"%\"",
-      showTitle: true, title: `Picks the best-EV option, same ${N.spots} close-call spots`,
-      titleFontSize: 11, titleFontFace: "+mn-lt", titleColor: THEME.colors.dk1,
-      catAxisLabelFontSize: 10, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: THEME.colors.dk1,
-      valAxisHidden: true, valAxisMaxVal: 100, valGridLine: { style: "none" }, catGridLine: { style: "none" },
-      showLegend: false, barGapWidthPct: 45, objectName: "benchmark chart" });
-  s2.addText(`Each bar is a different approach. "Best" is the option compare_options estimates is best, so it is a consistency check, not a proven optimum.`,
-    { x: 0.5, y: 5.25, w: 4.5, h: 0.3, fontSize: 9, italic: true, color: C.accent4, isTextBox: true, margin: 0 });
-
-  s2.addText([
-    { text: "Hardest part", options: { bold: true, fontSize: 14, color: C.text2, breakLine: true } },
-    { text: "Getting a 3B model to give legal, useful answers fast enough. In the first cloud run only 40% of Qwen's answers were legal. It typed option names like \"raise_0.5pot\" instead of an action.",
-      options: { fontSize: 11, breakLine: true } },
-    { text: "Fix: the tools do the maths, only close calls go to the model (7-11% of decisions), and every answer is checked and mapped to a legal move. If it still fails, the code's move is used, so the agent never clicks an illegal action. Legal answers rose to 92%.",
-      options: { fontSize: 11, breakLine: true } },
-    { text: "Remaining limitation", options: { bold: true, fontSize: 14, color: C.accent2, breakLine: true } },
-    { text: `Calls take 23 s (8 vCPU) to 5-8 min (busy 4 vCPU). Told to trust the bluff tool, Qwen bluffed 3 of 3 times (-1,606 chips), so we added a bluff veto. ${N.max_hands}-hand win rates are too noisy to rank agents.`,
-      options: { fontSize: 11 } },
-  ], { x: 5.25, y: 2.95, w: 4.1, h: 2.3, valign: "top", isTextBox: true, margin: 0, color: C.text1, paraSpaceAfter: 2 });
-  s2.addNotes(
-    "SPEAKER (about 70 s): The objective is an agent that plays a real site offline and can justify every decision. " +
-    "Walk the example left to right: this hand is from our logged Qwen run (simulated table, seed 11, hand 145). " +
-    "The code flagged a semi-bluff; the model called three tools, read the numbers and bet 40; the opponent folded.\n" +
-    "Chart: same 25 close-call spots for every bar. Without tools Qwen shoves all-in on most spots. With tools, but before the " +
-    "answer fix, many answers were illegal and fell back to code. With the fix it agrees with the EV tool 84% of the time. " +
-    "Caveat: 'best' is our own EV estimate, so this measures whether the model reads and uses the tools.\n" +
-    "Hardest part and limitation as on the slide. Real runtimes: median 23 s per model call on the 8-vCPU VM, about 130 s on " +
-    "4-vCPU Cloud Shell while other jobs ran.\n\nSOURCES: results/gcp and results/pass2 in the source ZIP (slm_benchmark_*.json, runs/*.jsonl).");
-
-  // ---------------------------------------------------------------- slide 3: contributions
-  pres.addSection({ title: "Contributions" });
-  const s3 = pres.addSlide({ masterName: "LIGHT_CONTENT", sectionTitle: "Contributions" });
-  s3.addText("We built the agent, tools and logging; models and libraries are reused", { placeholder: "title", align: "left" });
-  const colW = 4.35;
-  s3.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 1.0, w: colW, h: 3.0, rectRadius: 0.1,
-    fill: { color: THEME.colors.lt2 }, line: { color: THEME.colors.lt2 }, objectName: "built card" });
-  s3.addText([
-    { text: "What we built", options: { bold: true, fontSize: 15, color: C.text2, breakLine: true } },
-    { text: "Reads a canvas-only game (CreateJS objects) and clicks like a player, including menus, ads and the raise slider", options: { bullet: true, breakLine: true } },
-    { text: "LangGraph agent: a fast code path, then a Qwen tool loop on close calls, with checks and a risk override", options: { bullet: true, breakLine: true } },
-    { text: "Poker tools: equity, EV of each option, ranges, opponent profiles, and a bluff engine (fold equity, story, balance)", options: { bullet: true, breakLine: true } },
-    { text: "Answer check and repair for small models (40% to 92% legal answers), plus a bluff veto", options: { bullet: true, breakLine: true } },
-    { text: "Logs every bet and bluff with its tools, reason, target and result, plus the analysis and benchmark scripts", options: { bullet: true } },
-  ], { x: 0.65, y: 1.08, w: colW - 0.3, h: 2.85, fontSize: 11, valign: "top", isTextBox: true, margin: 0, color: C.text1, paraSpaceAfter: 3 });
-
-  s3.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.15, y: 1.0, w: colW, h: 1.45, rectRadius: 0.1,
-    fill: { color: THEME.colors.lt1 }, line: { color: THEME.colors.accent6, width: 1 }, objectName: "reused card" });
-  s3.addText([
-    { text: "Reused, not ours", options: { bold: true, fontSize: 15, color: C.accent4, breakLine: true } },
-    { text: "Qwen 2.5 3B and Llama 3.2 3B (via Ollama), LangGraph and LangChain, Playwright, eval7 and treys for hand evaluation, matplotlib. The game is 247freepoker.com (play money only).",
-      options: { fontSize: 11 } },
-  ], { x: 5.3, y: 1.08, w: colW - 0.3, h: 1.3, valign: "top", isTextBox: true, margin: 0, color: C.text1 });
-
-  s3.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.15, y: 2.55, w: colW, h: 1.45, rectRadius: 0.1,
-    fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 }, objectName: "vs existing card" });
-  s3.addText([
-    { text: "Compared with existing work", options: { bold: true, fontSize: 15, color: C.accent3, breakLine: true } },
-    { text: "Solver bots (Libratus, Pluribus) are superhuman but need large compute and do not explain their bets. LLM poker studies (PokerBench) show models answer poorly without help. We show that tools plus answer checks let a 3B model act legally and explain itself on a CPU.",
-      options: { fontSize: 11 } },
-  ], { x: 5.3, y: 2.63, w: colW - 0.3, h: 1.3, valign: "top", isTextBox: true, margin: 0, color: C.background1 });
-
-  // member contributions
-  s3.addText("Who did what", { x: 0.5, y: 4.15, w: 9, h: 0.3, fontSize: 14, bold: true, color: C.text2, isTextBox: true, margin: 0 });
-  const members = [["[Member 1]", "[e.g. browser perception and clicking]"], ["[Member 2]", "[e.g. agent graph, tools and bluff engine]"],
-                   ["[Member 3]", "[e.g. cloud runs, benchmark and analysis]"]];
-  members.forEach((m, i) => {
-    s3.addText([{ text: m[0], options: { bold: true, breakLine: true } }, { text: m[1], options: {} }],
-      { x: 0.5 + i * 3.05, y: 4.48, w: 2.85, h: 0.65, fontSize: 11, isTextBox: true, margin: 0, color: C.text1, valign: "top" });
+    { x: 0.4, y: 1.0, w: 5.4, h: 3.6, barDir: "col", chartColors: [K.accent4, K.accent2, K.accent6, K.accent1],
+      showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFormatCode: "0\"%\"",
+      showTitle: true, title: `Best-EV pick, same ${N.spots} close-call spots`, titleFontSize: 12, titleColor: K.dk1,
+      catAxisLabelFontSize: 11, catAxisLabelColor: K.dk1, valAxisHidden: true, valAxisMaxVal: 100,
+      valGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 50 });
+  txt(b1, `Legal answers: no tools ${N.notools_valid}% · tools ${N.tools_raw_valid}% · tools + fix ${N.tools_fix_valid}%. "Best" = our EV tool's pick, a consistency check.`,
+    { x: 0.5, y: 4.65, w: 5.3, h: 0.45, fontSize: 10, italic: true, color: C.accent4 });
+  const tiles = [[`${N.tools_fix_valid}%`, "legal answers after the fix (was 40%)"],
+                 [N.live_net.split(" ")[0], `chips in ${N.live_hands} live hands on 247freepoker.com, no illegal clicks`],
+                 ["2 of 5", `model decisions vetoed in the bluff-veto test (${N.veto_result}, ${N.veto_hands} hands)`]];
+  tiles.forEach((t, i) => {
+    const y = 1.05 + i * 1.3;
+    box(b1, 6.1, y, 3.4, 1.15, K.lt1, "CFD8D4");
+    txt(b1, t[0], { x: 6.25, y: y + 0.1, w: 3.1, h: 0.5, fontSize: 26, bold: true, color: C.accent1, fontFace: THEME.headFontFace });
+    txt(b1, t[1], { x: 6.25, y: y + 0.62, w: 3.1, h: 0.5, fontSize: 11 });
   });
-  s3.addNotes(
-    "SPEAKER (about 50 s): Name what is new versus reused. Then each member states their own part (fill in the placeholders).\n\n" +
-    "EVIDENCE: Qwen + tools + answer fix agreed with the EV tool on 84% of 25 close-call spots, against 36% for the code's first guess and " +
-    `${N.notools_best}% for Qwen without tools. Live 247freepoker.com, Qwen agent: ${N.live_hands} hands, ${N.live_net}, 3 model calls, finished without an illegal action. ` +
-    "First cloud run: 150-hand simulated sessions, code only +232 bb/100 vs Qwen +161 bb/100 (same seed; too few hands to separate them).\n\n" +
-    "REUSED SOFTWARE AND MODELS: Ollama (ollama.com), Qwen2.5-3B-Instruct (Apache 2.0), Llama 3.2 3B (Llama 3.2 Community License), " +
-    "LangGraph and LangChain Core, Playwright, eval7, treys, matplotlib. Game site: 247freepoker.com, free play chips, computer opponents.\n\n" +
-    "REFERENCES: Brown & Sandholm 2018 (Libratus, Science); Brown & Sandholm 2019 (Pluribus, Science); Zhuang et al. 2025 (PokerBench, AAAI); " +
-    "Yao et al. 2023 (ReAct, ICLR).\n\nAI ASSISTANCE: built with help from Claude (Anthropic) for code, analysis and slide drafting; the team reviewed and tested it.");
+  b1.addNotes(`No tools: legal names every time but it raised or shoved on 24 of 25 spots (average regret 1,464 chips vs 52 for code). ` +
+    `Code-only live rerun: ${N.code_live_result}. Win rates over ${N.max_hands} hands are too noisy to rank agents. Sources: results/gcp/slm_benchmark_*.json, results/pass2/*.`);
+
+  // ============================================================ backup A2: agentic flow (LangGraph)
+  const b2 = pres.addSlide({ masterName: "BACKUP" });
+  b2.addText("Agentic flow: the LangGraph loop", { placeholder: "title", align: "left" });
+  const node = (x, y, w, t, sub, hot) => { box(b2, x, y, w, 0.72, hot ? K.accent1 : K.lt1, hot ? K.accent1 : "B8C4BF");
+    txt(b2, [{ text: t, options: { bold: true, fontSize: 12.5, breakLine: true } }, { text: sub, options: { fontSize: 10 } }],
+      { x: x + 0.05, y: y + 0.07, w: w - 0.1, h: 0.62, align: "center", color: hot ? C.background1 : C.text1 }); };
+  node(0.4, 1.15, 1.7, "plan_session", "stop-loss, hand limit");
+  node(2.5, 1.15, 1.7, "perceive", "read canvas → state");
+  node(4.6, 1.15, 1.4, "router", "whose turn?");
+  const outs = [["decide", "our turn", true], ["wait", "others acting"], ["record_hand", "hand over"], ["next_hand", "deal again"], ["recover", "popup / error"]];
+  outs.forEach((o, i) => node(6.5, 1.0 + i * 0.8, 1.6, o[0], o[1], o[2]));
+  node(8.3, 1.15, 1.3, "review", "session report");
+  [[2.1, 1.51, 2.5], [4.2, 1.51, 4.6], [6.0, 1.51, 6.5]].forEach(a =>
+    b2.addShape(pres.shapes.LINE, { x: a[0], y: a[1], w: a[2] - a[0], h: 0, line: { color: K.accent4, width: 1.5, endArrowType: "triangle" } }));
+  txt(b2, "every node loops back to perceive; review ends the session", { x: 0.4, y: 2.0, w: 5.6, h: 0.3, fontSize: 10, italic: true, color: C.accent4 });
+  box(b2, 0.4, 2.45, 5.8, 2.6, K.lt1, "B8C4BF");
+  txt(b2, [{ text: "Inside decide", options: { bold: true, fontSize: 14, color: C.accent1, breakLine: true } },
+    { text: "1  Code runs the maths tools and picks a move (0.1 s)", options: { breakLine: true } },
+    { text: "2  Flags: close call, bluff spot, thin read, big pot", options: { breakLine: true } },
+    { text: "3  If flagged, Qwen 2.5 3B runs a tool loop and calls submit_decision", options: { breakLine: true } },
+    { text: "4  Answer repaired → bluff veto → risk manager", options: { breakLine: true } },
+    { text: "5  Invalid or vetoed → the code's move is played", options: { breakLine: true } },
+    { text: "6  Click, then log state, tools, reason and result", options: {} }],
+    { x: 0.6, y: 2.55, w: 5.5, h: 2.45, fontSize: 12, paraSpaceAfter: 3 });
+  b2.addNotes("Built with LangGraph StateGraph (pkagent/graph.py). Nodes: plan_session, perceive, decide, wait, record_hand, next_hand, recover, review. " +
+    "The router reads the perceived state each step. Model calls go through Ollama on CPU; the tool loop is ReAct-style (Yao et al. 2023).");
+
+  // ============================================================ backup A3: tools we made
+  const b3 = pres.addSlide({ masterName: "BACKUP" });
+  b3.addText("The 22 tools we made", { placeholder: "title", align: "left" });
+  const groups = [
+    ["Maths", ["compare_options", "calculate_equity", "pot_odds", "hand_strength", "outs_and_draws", "board_texture"]],
+    ["Opponents", ["opponent_profile", "estimate_range", "all_opponent_profiles", "table_state"]],
+    ["Bluff + sizing", ["bluff_analysis", "bet_sizing", "recall_bluff_history", "run_quick_simulation"]],
+    ["Safety + decision", ["risk_check", "submit_decision", "submit_plan"]],
+    ["Memory + browser", ["session_stats", "past_sessions", "list_screen_buttons", "click_control", "wait_seconds"]],
+  ];
+  groups.forEach((g, i) => {
+    const x = 0.4 + i * 1.86;
+    box(b3, x, 1.05, 1.74, 3.3, K.lt1, "CFD8D4");
+    txt(b3, g[0], { x: x + 0.1, y: 1.15, w: 1.55, h: 0.35, fontSize: 13, bold: true, color: C.accent1 });
+    g[1].forEach((t, j) => txt(b3, t, { x: x + 0.1, y: 1.6 + j * 0.42, w: 1.62, h: 0.35, fontSize: 10.5 }));
+  });
+  txt(b3, [{ text: "How Qwen uses them: ", options: { bold: true } },
+           { text: "compare_options → bluff_analysis → opponent_profile → submit_decision, in that order almost every call.", options: {} }],
+    { x: 0.4, y: 4.5, w: 9.1, h: 0.5, fontSize: 12 });
+  b3.addNotes("All tools are LangChain tools in pkagent/tools.py, built on our own equity (eval7/treys Monte Carlo), range, opponent-model, " +
+    "bluff (pkagent/bluff.py) and risk (pkagent/risk.py) modules. Tool usage counts: results/gcp/analysis/report.md and tool_usage.png.");
 
   await pres.writeFile({ fileName: __dirname + "/TableSense_Poker_slides.pptx" });
   await applyTheme(__dirname + "/TableSense_Poker_slides.pptx", THEME);

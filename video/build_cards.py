@@ -91,7 +91,7 @@ def main():
     cards = []
     cards.append(("c00_title", page("""<div style="margin-top:150px"><h1 style="font-size:60px">TableSense Poker</h1>
 <div class="sub" style="font-size:30px">A small offline model (Qwen 2.5 3B on a CPU) that plays a live poker site,<br>bluffs, and explains every bet</div>
-<div class="sub" style="margin-top:40px;font-size:22px">[Team name] · CS 4390/5390 Agentic AI capstone · play money only, computer opponents</div></div>""")))
+<div class="sub" style="margin-top:40px;font-size:30px;font-weight:bold">Team TableSense: Joe Mota, Daniel Reyes, Rogelio Lozano, Gerardo Sillas</div><div class="sub" style="margin-top:14px;font-size:22px">CS 4390/5390 Agentic AI capstone · play money only, computer opponents</div></div>""")))
     cards.append(("c01_arch", page("""<h2>How it decides</h2>
 <div class="flow"><div class="step"><b>1 Perceive</b>reads the game's canvas objects: cards, stacks, bets, buttons</div><div class="arrow">›</div>
 <div class="step"><b>2 Code fast path</b>equity, pot odds, ranges, opponent model, bluff engine (90%+ of moves, ~50 ms)</div><div class="arrow">›</div>

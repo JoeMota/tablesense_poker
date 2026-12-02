@@ -26,7 +26,7 @@ const REUSED = "REUSED SOFTWARE AND MODELS: Ollama, Qwen2.5-3B-Instruct (Apache 
 (async () => {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_16x9";
-  pres.title = "TableSense Poker"; pres.author = "[Team name]";
+  pres.title = "TableSense Poker"; pres.author = "TableSense";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
 
@@ -56,8 +56,8 @@ const REUSED = "REUSED SOFTWARE AND MODELS: Ollama, Qwen2.5-3B-Instruct (Apache 
   s1.addText("TableSense Poker", { placeholder: "title", align: "left" });
   txt(s1, "A small offline AI that plays real online poker, bluffs, and explains every bet",
     { x: 0.6, y: 1.75, w: 6.3, h: 0.8, fontSize: 18, color: C.background1 });
-  txt(s1, [{ text: "[Team name]", options: { bold: true, breakLine: true } },
-           { text: "[Member 1] · [Member 2] · [Member 3]", options: {} }],
+  txt(s1, [{ text: "Team TableSense", options: { bold: true, breakLine: true } },
+           { text: "Joe Mota · Daniel Reyes · Rogelio Lozano · Gerardo Sillas", options: {} }],
     { x: 0.6, y: 2.75, w: 6.3, h: 0.7, fontSize: 15, color: C.background1 });
   s1.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 3.7, w: 0.06, h: 0.9, fill: { color: K.accent3 }, line: { color: K.accent3 } });
   txt(s1, [{ text: "Problem", options: { bold: true, color: C.accent3, breakLine: true } },
@@ -77,7 +77,7 @@ const REUSED = "REUSED SOFTWARE AND MODELS: Ollama, Qwen2.5-3B-Instruct (Apache 
   s1.addText("Qwen 2.5 3B · CPU · offline", { x: 7.1, y: 3.65, w: 2.6, h: 0.55, align: "center", valign: "middle",
     fontSize: 12, bold: true, color: C.background1, isTextBox: true });
   txt(s1, "CS 4390 / 5390 Agentic AI · Capstone · December 2, 2026", { x: 0.6, y: 5.0, w: 6.4, h: 0.3, fontSize: 11, color: C.accent6 });
-  s1.addNotes("SPEAKER (about 40 s): We built TableSense Poker, an agent that plays No-Limit Hold'em on a public play-money site " +
+  s1.addNotes("SPEAKER: Joe Mota (about 40 s). We built TableSense Poker, an agent that plays No-Limit Hold'em on a public play-money site " +
     "(247freepoker.com, computer opponents only) by reading the game canvas and clicking like a person. Hard decisions go to a small " +
     "local model, Qwen 2.5 3B, that runs offline on a CPU and uses poker tools we wrote. Every bet and bluff is logged with the tools " +
     "used, the reason and the outcome.\n\nWHY A SMALL MODEL: no API cost, no data leaves the machine, runs on ordinary CPU hardware " +
@@ -113,7 +113,7 @@ const REUSED = "REUSED SOFTWARE AND MODELS: Ollama, Qwen2.5-3B-Instruct (Apache 
     txt(s2, [{ text: c[0], options: { bold: true, fontSize: 15, color: c[1], breakLine: true } },
              { text: c[2], options: { fontSize: 12 } }], { x: x + 0.15, y: 3.3, w: 2.55, h: 1.7, paraSpaceAfter: 4 });
   });
-  s2.addNotes("SPEAKER (about 70 s): Objective and user as on the slide. The flow, left to right: the agent reads the table from the page; " +
+  s2.addNotes("SPEAKERS: Daniel Reyes (objective, user, flow, about 35 s), then Rogelio Lozano (example, hardest part, limitation, about 35 s). Objective and user as on the slide. The flow, left to right: the agent reads the table from the page; " +
     "code makes routine moves in a tenth of a second; only close calls (7-11% of decisions) go to Qwen, which calls our tools instead of " +
     "doing the maths; every answer is checked (legal move, bluff veto, risk limits) before it clicks; everything is logged.\n" +
     "Example: a logged Qwen hand (simulated table, seed 11, hand 145). Hardest part: in the first cloud run only 40% of Qwen's answers " +
@@ -143,11 +143,10 @@ const REUSED = "REUSED SOFTWARE AND MODELS: Ollama, Qwen2.5-3B-Instruct (Apache 
            { text: "Solver bots (Libratus, Pluribus) need big compute and don't explain. LLM poker studies (PokerBench) find models weak alone. We add tools + checks to a 3B model on a CPU.", options: { fontSize: 11 } }],
     { x: 6.45, y: 2.68, w: 2.9, h: 1.3, color: C.background1 });
   txt(s3, "Who did what", { x: 0.5, y: 4.2, w: 9, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
-  [["[Member 1]", "[e.g. browser perception and clicking]"], ["[Member 2]", "[e.g. agent graph, tools, bluff engine]"],
-   ["[Member 3]", "[e.g. cloud runs, benchmark, analysis]"]].forEach((m, i) =>
+  [["Joe Mota", "[role]"], ["Daniel Reyes", "[role]"], ["Rogelio Lozano", "[role]"], ["Gerardo Sillas", "[role]"]].forEach((m, i) =>
     txt(s3, [{ text: m[0], options: { bold: true, breakLine: true } }, { text: m[1], options: {} }],
-      { x: 0.5 + i * 3.05, y: 4.52, w: 2.85, h: 0.6, fontSize: 11.5 }));
-  s3.addNotes("SPEAKER (about 50 s): Say what is new versus reused. Each member states their own part (fill in the placeholders).\n\n" +
+      { x: 0.5 + i * 2.28, y: 4.52, w: 2.15, h: 0.6, fontSize: 11.5 }));
+  s3.addNotes("SPEAKER: Gerardo Sillas (about 50 s). Say what is new versus reused, then each member says their own part in one line (fill in the role placeholders).\n\n" +
     `EVIDENCE: Qwen + tools + answer fix agreed with the EV tool on ${N.tools_fix_best}% of ${N.spots} close-call spots, vs ${N.code_best}% for the code's first guess and ` +
     `${N.notools_best}% for Qwen without tools. Live 247freepoker.com, Qwen agent: ${N.live_hands} hands, ${N.live_net}, no illegal action.\n\n` +
     REUSED + "\n\n" + REFS + "\n\n" + AI);

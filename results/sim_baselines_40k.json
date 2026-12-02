@@ -1,0 +1,220 @@
+{
+  "config": {
+    "hands": 10000,
+    "seeds": 4,
+    "trials": 400,
+    "policies": "random,always-call,bot-tag,agent-nobluff,agent",
+    "workers": 4,
+    "out": "results/sim_baselines_40k.json"
+  },
+  "results": [
+    {
+      "policy": "random",
+      "hands": 40000,
+      "bb_per_100": -1453.23,
+      "ci95": 73.36,
+      "per_seed": [
+        -1388.57,
+        -1499.57,
+        -1448.95,
+        -1475.83
+      ]
+    },
+    {
+      "policy": "always-call",
+      "hands": 40000,
+      "bb_per_100": -1303.27,
+      "ci95": 74.93,
+      "per_seed": [
+        -1319.32,
+        -1317.81,
+        -1293.12,
+        -1282.83
+      ]
+    },
+    {
+      "policy": "bot-tag",
+      "hands": 40000,
+      "bb_per_100": 160.76,
+      "ci95": 261.12,
+      "per_seed": [
+        688.07,
+        -146.99,
+        -60.3,
+        162.27
+      ]
+    },
+    {
+      "policy": "agent-nobluff",
+      "hands": 40000,
+      "bb_per_100": 332.18,
+      "ci95": 212.95,
+      "per_seed": [
+        527.39,
+        -4.31,
+        526.2,
+        279.42
+      ],
+      "brain": {
+        "decisions": 63973,
+        "flagged": 3344,
+        "slm_decisions": 0,
+        "slm_overrides": 0,
+        "bluffs": 0,
+        "value_bets": 14447,
+        "folds": 29608
+      },
+      "bluffs": {
+        "bluff": {
+          "count": 0,
+          "won_without_showdown": 0
+        },
+        "semi-bluff": {
+          "count": 0,
+          "won_without_showdown": 0
+        },
+        "preflop-bluff": {
+          "count": 0,
+          "won_without_showdown": 0
+        }
+      },
+      "opponent_reads_seed0": [
+        {
+          "name": "Rocky",
+          "hands": 10000,
+          "vpip": 0.104,
+          "pfr": 0.045,
+          "af": 1.38,
+          "fold_to_bet": 0.331,
+          "style": "rock"
+        },
+        {
+          "name": "Max",
+          "hands": 10000,
+          "vpip": 0.493,
+          "pfr": 0.283,
+          "af": 5.21,
+          "fold_to_bet": 0.367,
+          "style": "maniac"
+        },
+        {
+          "name": "Carl",
+          "hands": 10000,
+          "vpip": 0.396,
+          "pfr": 0.028,
+          "af": 0.2,
+          "fold_to_bet": 0.015,
+          "style": "calling station"
+        },
+        {
+          "name": "Tina",
+          "hands": 10000,
+          "vpip": 0.207,
+          "pfr": 0.144,
+          "af": 2.91,
+          "fold_to_bet": 0.328,
+          "style": "tight-aggressive"
+        }
+      ]
+    },
+    {
+      "policy": "agent",
+      "hands": 40000,
+      "bb_per_100": 187.16,
+      "ci95": 215.21,
+      "per_seed": [
+        600.0,
+        110.95,
+        5.47,
+        32.2
+      ],
+      "brain": {
+        "decisions": 63628,
+        "flagged": 4000,
+        "slm_decisions": 0,
+        "slm_overrides": 0,
+        "bluffs": 364,
+        "value_bets": 14332,
+        "folds": 29546
+      },
+      "bluffs": {
+        "bluff": {
+          "count": 275,
+          "won_without_showdown": 152
+        },
+        "semi-bluff": {
+          "count": 39,
+          "won_without_showdown": 20
+        },
+        "preflop-bluff": {
+          "count": 22,
+          "won_without_showdown": 3
+        }
+      },
+      "opponent_reads_seed0": [
+        {
+          "name": "Rocky",
+          "hands": 10000,
+          "vpip": 0.104,
+          "pfr": 0.045,
+          "af": 1.3,
+          "fold_to_bet": 0.34,
+          "style": "rock"
+        },
+        {
+          "name": "Max",
+          "hands": 10000,
+          "vpip": 0.493,
+          "pfr": 0.284,
+          "af": 5.32,
+          "fold_to_bet": 0.372,
+          "style": "maniac"
+        },
+        {
+          "name": "Carl",
+          "hands": 10000,
+          "vpip": 0.396,
+          "pfr": 0.028,
+          "af": 0.2,
+          "fold_to_bet": 0.016,
+          "style": "calling station"
+        },
+        {
+          "name": "Tina",
+          "hands": 10000,
+          "vpip": 0.207,
+          "pfr": 0.144,
+          "af": 2.77,
+          "fold_to_bet": 0.356,
+          "style": "tight-aggressive"
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "policy": "random",
+      "vs": "agent-nobluff",
+      "diff_bb_per_100": -1785.4,
+      "ci95": 223.4
+    },
+    {
+      "policy": "always-call",
+      "vs": "agent-nobluff",
+      "diff_bb_per_100": -1635.45,
+      "ci95": 222.62
+    },
+    {
+      "policy": "bot-tag",
+      "vs": "agent-nobluff",
+      "diff_bb_per_100": -171.41,
+      "ci95": 306.79
+    },
+    {
+      "policy": "agent",
+      "vs": "agent-nobluff",
+      "diff_bb_per_100": -145.02,
+      "ci95": 173.63
+    }
+  ]
+}

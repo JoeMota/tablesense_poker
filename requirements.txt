@@ -1,0 +1,9 @@
+langgraph>=1.0
+langchain-core>=1.0
+langchain-ollama>=1.0
+playwright>=1.45
+eval7>=0.1.10      # fast hand evaluator (C); if it fails to build, treys is used instead
+treys>=0.1.8
+requests>=2.31
+pytest>=8
+matplotlib>=3.7

@@ -1,0 +1,1018 @@
+{
+  "summary": {
+    "llm": "fake",
+    "model": "scripted",
+    "prompt": "v2",
+    "spots": 40,
+    "valid_pct": 100.0,
+    "followed_procedure_pct": 100.0,
+    "picks_best_ev_pct": 47.5,
+    "code_picks_best_ev_pct": 42.5,
+    "avg_regret_chips": 42.53,
+    "code_avg_regret_chips": 43.04,
+    "median_latency_ms": 8.0
+  },
+  "rows": [
+    {
+      "spot": 0,
+      "street": "flop",
+      "hand": "52o",
+      "board": [
+        "5h",
+        "As",
+        "Ks"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_0.5pot",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 17,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line bet_0.5pot EV +16 is within noise of best bet_0.5pot +16"
+    },
+    {
+      "spot": 1,
+      "street": "preflop",
+      "hand": "76s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 22% vs price 21%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 10.88,
+      "code_regret_chips": 10.88,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.2161 needs the bluff engine's approval"
+    },
+    {
+      "spot": 2,
+      "street": "preflop",
+      "hand": "QJo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 86.4,
+      "code_regret_chips": 86.4,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3308 needs the bluff engine's approval"
+    },
+    {
+      "spot": 3,
+      "street": "preflop",
+      "hand": "Q8s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 28% vs price 30%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 124.94,
+      "code_regret_chips": 124.94,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.2925 needs the bluff engine's approval"
+    },
+    {
+      "spot": 4,
+      "street": "turn",
+      "hand": "ATs",
+      "board": [
+        "6h",
+        "4s",
+        "9c",
+        "Qs"
+      ],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 234.33,
+      "code_regret_chips": 234.33,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3683 needs the bluff engine's approval"
+    },
+    {
+      "spot": 5,
+      "street": "flop",
+      "hand": "K8o",
+      "board": [
+        "4s",
+        "6c",
+        "6s"
+      ],
+      "flags": [
+        "close call: realised equity 23% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line fold EV +0 is within noise of best fold +0"
+    },
+    {
+      "spot": 6,
+      "street": "preflop",
+      "hand": "84s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 31% vs price 33%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 35.96,
+      "code_regret_chips": 35.96,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.2908 needs the bluff engine's approval"
+    },
+    {
+      "spot": 7,
+      "street": "turn",
+      "hand": "JJ",
+      "board": [
+        "5d",
+        "Ad",
+        "2h",
+        "Kc"
+      ],
+      "flags": [
+        "close call: realised equity 28% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 75.99,
+      "code_regret_chips": 75.99,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.345 needs the bluff engine's approval"
+    },
+    {
+      "spot": 8,
+      "street": "preflop",
+      "hand": "Q2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 35% vs price 32%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 58.26,
+      "code_regret_chips": 58.26,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.3358 needs the bluff engine's approval"
+    },
+    {
+      "spot": 9,
+      "street": "flop",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 10,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line check EV +63 is within noise of best check +63"
+    },
+    {
+      "spot": 10,
+      "street": "turn",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h",
+        "2c"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 11,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line check EV +66 is within noise of best check +66"
+    },
+    {
+      "spot": 11,
+      "street": "preflop",
+      "hand": "44",
+      "board": [],
+      "flags": [
+        "close call: realised equity 26% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 7.84,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "fold has the highest EV +0 (equity 0.2571, price 0.25)"
+    },
+    {
+      "spot": 12,
+      "street": "preflop",
+      "hand": "AKo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 27% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line call EV +4 is within noise of best call +4"
+    },
+    {
+      "spot": 13,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "bluff spot: light 3-bet"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "raise_0.5pot",
+      "best": "raise_0.5pot",
+      "code": "raise_1.0pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 12.65,
+      "latency_ms": 10,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "raise_0.5pot has the highest EV +42 (equity 0.4683, price 0.3529)"
+    },
+    {
+      "spot": 14,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 32% vs price 33%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 415.42,
+      "code_regret_chips": 415.42,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3958 needs the bluff engine's approval"
+    },
+    {
+      "spot": 15,
+      "street": "preflop",
+      "hand": "97o",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 44.92,
+      "code_regret_chips": 44.92,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.29 needs the bluff engine's approval"
+    },
+    {
+      "spot": 16,
+      "street": "preflop",
+      "hand": "K4o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 28.8,
+      "code_regret_chips": 28.8,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.4067 needs the bluff engine's approval"
+    },
+    {
+      "spot": 17,
+      "street": "flop",
+      "hand": "J6o",
+      "board": [
+        "3s",
+        "5d",
+        "Ks"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "bet_0.5pot",
+      "code": "check",
+      "regret_chips": 2.41,
+      "code_regret_chips": 2.41,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept check: betting with equity 0.1583 needs the bluff engine's approval"
+    },
+    {
+      "spot": 18,
+      "street": "preflop",
+      "hand": "ATo",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line fold EV +0 is within noise of best fold +0"
+    },
+    {
+      "spot": 19,
+      "street": "preflop",
+      "hand": "T9o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 29.11,
+      "code_regret_chips": 29.11,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3692 needs the bluff engine's approval"
+    },
+    {
+      "spot": 20,
+      "street": "preflop",
+      "hand": "QQ",
+      "board": [],
+      "flags": [
+        "big pot: risks 99% of stack"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "raise_all-in",
+      "best": "raise_all-in",
+      "code": "raise_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line raise_all-in EV +1221 is within noise of best raise_all-in +1221"
+    },
+    {
+      "spot": 21,
+      "street": "preflop",
+      "hand": "ATs",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 32%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 125.17,
+      "code_regret_chips": 125.17,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.37 needs the bluff engine's approval"
+    },
+    {
+      "spot": 22,
+      "street": "preflop",
+      "hand": "JTo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 24% vs price 21%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 1.61,
+      "code_regret_chips": 1.61,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line call EV +6 is within noise of best raise_0.5pot +8"
+    },
+    {
+      "spot": 23,
+      "street": "river",
+      "hand": "JTo",
+      "board": [
+        "Jh",
+        "4s",
+        "3h",
+        "3c",
+        "2h"
+      ],
+      "flags": [
+        "big pot: risks 74% of stack"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_all-in",
+      "best": "bet_all-in",
+      "code": "bet_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line bet_all-in EV +1157 is within noise of best bet_all-in +1157"
+    },
+    {
+      "spot": 24,
+      "street": "turn",
+      "hand": "K8o",
+      "board": [
+        "7h",
+        "4s",
+        "6d",
+        "8h"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line call EV +10 is within noise of best call +10"
+    },
+    {
+      "spot": 25,
+      "street": "flop",
+      "hand": "AJo",
+      "board": [
+        "Qd",
+        "5c",
+        "2h"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 12,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line check EV +81 is within noise of best check +81"
+    },
+    {
+      "spot": 26,
+      "street": "flop",
+      "hand": "43o",
+      "board": [
+        "3h",
+        "Th",
+        "Qh"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line fold EV +0 is within noise of best fold +0"
+    },
+    {
+      "spot": 27,
+      "street": "preflop",
+      "hand": "T3s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 32% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 30.03,
+      "code_regret_chips": 30.03,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.3417 needs the bluff engine's approval"
+    },
+    {
+      "spot": 28,
+      "street": "preflop",
+      "hand": "Q8s",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 29.48,
+      "code_regret_chips": 29.48,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.3967 needs the bluff engine's approval"
+    },
+    {
+      "spot": 29,
+      "street": "river",
+      "hand": "Q3o",
+      "board": [
+        "Qh",
+        "Ah",
+        "5h",
+        "5s",
+        "Ks"
+      ],
+      "flags": [
+        "close call: realised equity 26% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line call EV +3 is within noise of best call +3"
+    },
+    {
+      "spot": 30,
+      "street": "preflop",
+      "hand": "KJs",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 11.55,
+      "code_regret_chips": 11.55,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.3294 needs the bluff engine's approval"
+    },
+    {
+      "spot": 31,
+      "street": "flop",
+      "hand": "ATs",
+      "board": [
+        "8c",
+        "7d",
+        "4d"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_0.5pot",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 10,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line bet_0.5pot EV +62 is within noise of best bet_0.5pot +62"
+    },
+    {
+      "spot": 32,
+      "street": "flop",
+      "hand": "75s",
+      "board": [
+        "4c",
+        "Qc",
+        "2d"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "bet_0.5pot",
+      "code": "check",
+      "regret_chips": 3.28,
+      "code_regret_chips": 3.28,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept check: betting with equity 0.1517 needs the bluff engine's approval"
+    },
+    {
+      "spot": 33,
+      "street": "turn",
+      "hand": "75s",
+      "board": [
+        "4c",
+        "Qc",
+        "2d",
+        "Kc"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line check EV +2 is within noise of best check +2"
+    },
+    {
+      "spot": 34,
+      "street": "river",
+      "hand": "75s",
+      "board": [
+        "4c",
+        "Qc",
+        "2d",
+        "Kc",
+        "3h"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 11,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line check EV +0 is within noise of best check +0"
+    },
+    {
+      "spot": 35,
+      "street": "flop",
+      "hand": "J8s",
+      "board": [
+        "8h",
+        "Kc",
+        "Qs"
+      ],
+      "flags": [
+        "close call: realised equity 36% vs price 32%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.75pot",
+      "code": "call",
+      "regret_chips": 83.47,
+      "code_regret_chips": 83.47,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.4367 needs the bluff engine's approval"
+    },
+    {
+      "spot": 36,
+      "street": "turn",
+      "hand": "J8s",
+      "board": [
+        "8h",
+        "Kc",
+        "Qs",
+        "9h"
+      ],
+      "flags": [
+        "close call: realised equity 31% vs price 32%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 258.26,
+      "code_regret_chips": 258.26,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3758 needs the bluff engine's approval"
+    },
+    {
+      "spot": 37,
+      "street": "preflop",
+      "hand": "74s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 22% vs price 21%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 10.75,
+      "code_regret_chips": 10.75,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.2153 needs the bluff engine's approval"
+    },
+    {
+      "spot": 38,
+      "street": "preflop",
+      "hand": "KK",
+      "board": [],
+      "flags": [
+        "big pot: risks 97% of stack"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "raise_all-in",
+      "best": "raise_all-in",
+      "code": "raise_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 7,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line raise_all-in EV +2282 is within noise of best raise_all-in +2282"
+    },
+    {
+      "spot": 39,
+      "street": "flop",
+      "hand": "T9o",
+      "board": [
+        "3d",
+        "7s",
+        "Jh"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_0.5pot",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line bet_0.5pot EV +36 is within noise of best bet_0.5pot +36"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "env": "browser",
+  "llm": "none",
+  "model": "none",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 60,
+  "net_chips": 2797,
+  "bb_per_100": 233.1,
+  "stop_reason": "hand limit 60 reached",
+  "decisions": 91,
+  "flagged": 6,
+  "model_calls": 0,
+  "model_changed_code": 0,
+  "fallbacks": 0,
+  "bluffs": 1,
+  "bluff_hands_won_no_showdown": 1,
+  "median_model_latency_ms": 0,
+  "wall_seconds": 165.0,
+  "review": "",
+  "trace": "results/runs/browser-none-20261202-010701.jsonl"
+}

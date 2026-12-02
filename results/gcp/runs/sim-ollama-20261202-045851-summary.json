@@ -1,0 +1,42 @@
+{
+  "env": "sim",
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 150,
+  "net_chips": 4831,
+  "bb_per_100": 161.0,
+  "stop_reason": "hand limit 150 reached",
+  "decisions": 231,
+  "flagged": 19,
+  "model_calls": 19,
+  "model_changed_code": 1,
+  "fallbacks": 7,
+  "bluffs": 2,
+  "bluff_hands_won_no_showdown": 1,
+  "median_model_latency_ms": 22991,
+  "wall_seconds": 510.8,
+  "review": "The poker session resulted in a net gain of 4831 big blinds (BBs) out of 150 hands played. The session had 79 showdowns, with 2 bluffs attempted. The bluffs had a net outcome of -1077 BBs, while semi-bluffs and value bets had positive outcomes. The most profitable type of bet was value bets with a net outcome of 9476 BBs. The risk management plan was within the expected variance, with a stop loss and stop win set at 150 and 400 BBs respectively. The session had a net BB of 241.6, and the bluff share was 4.4%. The session was within the expected variance, with no tilt pauses needed.",
+  "trace": "results/runs/sim-ollama-20261202-045851.jsonl",
+  "run_id": "sim-ollama-20261202-045851",
+  "model_latency_ms": {
+    "p50": 22991,
+    "p90": 34281,
+    "max": 40083
+  },
+  "code_decide_ms_p50": 16,
+  "tokens_in": 78452,
+  "tokens_out": 2327,
+  "tool_usage": {
+    "compare_options": 19,
+    "bluff_analysis": 19,
+    "opponent_profile": 16,
+    "submit_decision": 19
+  },
+  "agreement_rate": 0.947,
+  "failed_clicks": 0,
+  "showdowns": 79,
+  "hands_won": 28,
+  "final_stack": 6831
+}

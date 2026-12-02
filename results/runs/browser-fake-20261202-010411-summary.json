@@ -1,0 +1,22 @@
+{
+  "env": "browser",
+  "llm": "fake",
+  "model": "fake",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 60,
+  "net_chips": 3006,
+  "bb_per_100": 250.5,
+  "stop_reason": "hand limit 60 reached",
+  "decisions": 90,
+  "flagged": 6,
+  "model_calls": 6,
+  "model_changed_code": 1,
+  "fallbacks": 0,
+  "bluffs": 1,
+  "bluff_hands_won_no_showdown": 1,
+  "median_model_latency_ms": 22,
+  "wall_seconds": 167.2,
+  "review": "Session review: 60 hands, net 3006 chips; bluffs 1 of 20 bets. A few hundred hands is mostly variance.",
+  "trace": "results/runs/browser-fake-20261202-010411.jsonl"
+}

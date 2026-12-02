@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "llm": "fake",
+    "model": "scripted",
+    "prompt": "v2",
+    "spots": 6,
+    "valid_pct": 100.0,
+    "followed_procedure_pct": 100.0,
+    "picks_best_ev_pct": 33.3,
+    "code_picks_best_ev_pct": 33.3,
+    "avg_regret_chips": 76.09,
+    "code_avg_regret_chips": 76.09,
+    "median_latency_ms": 9.0
+  },
+  "rows": [
+    {
+      "spot": 0,
+      "street": "flop",
+      "hand": "52o",
+      "board": [
+        "5h",
+        "As",
+        "Ks"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_0.5pot",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 15,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line bet_0.5pot EV +16 is within noise of best bet_0.5pot +16"
+    },
+    {
+      "spot": 1,
+      "street": "preflop",
+      "hand": "76s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 22% vs price 21%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 10.88,
+      "code_regret_chips": 10.88,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept call: betting with equity 0.2161 needs the bluff engine's approval"
+    },
+    {
+      "spot": 2,
+      "street": "preflop",
+      "hand": "QJo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 86.4,
+      "code_regret_chips": 86.4,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3308 needs the bluff engine's approval"
+    },
+    {
+      "spot": 3,
+      "street": "preflop",
+      "hand": "Q8s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 28% vs price 30%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 124.94,
+      "code_regret_chips": 124.94,
+      "latency_ms": 8,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.2925 needs the bluff engine's approval"
+    },
+    {
+      "spot": 4,
+      "street": "turn",
+      "hand": "ATs",
+      "board": [
+        "6h",
+        "4s",
+        "9c",
+        "Qs"
+      ],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 234.33,
+      "code_regret_chips": 234.33,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "kept fold: betting with equity 0.3683 needs the bluff engine's approval"
+    },
+    {
+      "spot": 5,
+      "street": "flop",
+      "hand": "K8o",
+      "board": [
+        "4s",
+        "6c",
+        "6s"
+      ],
+      "flags": [
+        "close call: realised equity 23% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 9,
+      "tool_calls": [
+        "compare_options",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "code line fold EV +0 is within noise of best fold +0"
+    }
+  ]
+}

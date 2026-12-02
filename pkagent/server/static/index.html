@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TableSense Poker Room (play money)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>TableSense Poker Room</h1>
+  <span class="tag">No-Limit Hold'em · blinds <span id="blinds">10/20</span> · play money only</span>
+  <span id="hand-id" data-hand="0">Hand #0</span>
+</header>
+<main>
+  <div id="table" data-phase="idle">
+    <div id="felt">
+      <div id="board-area">
+        <div id="street" data-street="idle">Waiting</div>
+        <div id="board"></div>
+        <div id="pot" data-pot="0">Pot: 0</div>
+      </div>
+      <div id="seats"></div>
+    </div>
+    <div id="result" hidden></div>
+  </div>
+  <aside>
+    <div id="controls">
+      <div id="turn-banner">Waiting for the next hand</div>
+      <div id="actions">
+        <button data-action="fold" class="act fold" hidden>Fold</button>
+        <button data-action="check" class="act check" hidden>Check</button>
+        <button data-action="call" class="act call" hidden data-amount="0">Call</button>
+        <div id="raise-box" hidden>
+          <input id="raise-to" type="number" step="1" min="0" max="0" aria-label="raise to">
+          <input id="raise-slider" type="range" min="0" max="0" step="1" aria-label="raise slider">
+          <div class="presets">
+            <button class="preset" data-frac="0.5">½ pot</button>
+            <button class="preset" data-frac="0.75">¾ pot</button>
+            <button class="preset" data-frac="1">Pot</button>
+            <button class="preset" data-frac="allin">All-in</button>
+          </div>
+          <button data-action="raise" class="act raise">Raise to</button>
+        </div>
+        <button data-action="next_hand" class="act next" hidden>Next hand</button>
+        <button data-action="rebuy" class="act rebuy" hidden>Rebuy</button>
+      </div>
+    </div>
+    <h3>This hand</h3>
+    <ol id="log"></ol>
+    <h3>Recent hands</h3>
+    <ul id="past"></ul>
+  </aside>
+</main>
+<script src="/static/table.js"></script>
+</body>
+</html>

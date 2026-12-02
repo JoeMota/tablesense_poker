@@ -1,0 +1,650 @@
+{
+  "summary": {
+    "llm": "ollama",
+    "model": "qwen2.5:3b",
+    "prompt": "v2",
+    "spots": 25,
+    "valid_pct": 40.0,
+    "followed_procedure_pct": 100.0,
+    "picks_best_ev_pct": 36.0,
+    "code_picks_best_ev_pct": 36.0,
+    "avg_regret_chips": 51.79,
+    "code_avg_regret_chips": 51.79,
+    "median_latency_ms": 22645
+  },
+  "rows": [
+    {
+      "spot": 0,
+      "street": "flop",
+      "hand": "52o",
+      "board": [
+        "5h",
+        "As",
+        "Ks"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_0.5pot",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 33197,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "submit_decision"
+      ],
+      "why": "EV of bluffing +17 vs EV check/fold +10; A/K-high board favours the raiser; in position."
+    },
+    {
+      "spot": 1,
+      "street": "preflop",
+      "hand": "76s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 22% vs price 21%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 10.88,
+      "code_regret_chips": 10.88,
+      "latency_ms": 26049,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs."
+    },
+    {
+      "spot": 2,
+      "street": "preflop",
+      "hand": "QJo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 86.4,
+      "code_regret_chips": 86.4,
+      "latency_ms": 21117,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs are recommended."
+    },
+    {
+      "spot": 3,
+      "street": "preflop",
+      "hand": "Q8s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 28% vs price 30%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 124.94,
+      "code_regret_chips": 124.94,
+      "latency_ms": 21890,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent rarely folds and has a rock style. The raise is a balanced bluff with good fold equity."
+    },
+    {
+      "spot": 4,
+      "street": "turn",
+      "hand": "ATs",
+      "board": [
+        "6h",
+        "4s",
+        "9c",
+        "Qs"
+      ],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 234.33,
+      "code_regret_chips": 234.33,
+      "latency_ms": 27671,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac with an aggression factor of 6.22, fold equity of 0.492, and a 3bet/raise frequency of 11.2%. The realised equity is 0.82, and the required equity is 0.3065. The raise is at 50% of the pot, which is a strong move given the opponent's tendencies."
+    },
+    {
+      "spot": 5,
+      "street": "flop",
+      "hand": "K8o",
+      "board": [
+        "4s",
+        "6c",
+        "6s"
+      ],
+      "flags": [
+        "close call: realised equity 23% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 33976,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent profile suggests folding as it has the highest expected value."
+    },
+    {
+      "spot": 6,
+      "street": "preflop",
+      "hand": "84s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 31% vs price 33%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 35.96,
+      "code_regret_chips": 35.96,
+      "latency_ms": 24086,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent's tight-aggressive style suggests they rarely fold, and raising with a marginal hand like 4h 8h is a strong play."
+    },
+    {
+      "spot": 7,
+      "street": "turn",
+      "hand": "JJ",
+      "board": [
+        "5d",
+        "Ad",
+        "2h",
+        "Kc"
+      ],
+      "flags": [
+        "close call: realised equity 28% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 75.99,
+      "code_regret_chips": 75.99,
+      "latency_ms": 23930,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac and has shown bluffs, I should not bluff."
+    },
+    {
+      "spot": 8,
+      "street": "preflop",
+      "hand": "Q2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 35% vs price 32%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 58.26,
+      "code_regret_chips": 58.26,
+      "latency_ms": 23645,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs recommended."
+    },
+    {
+      "spot": 9,
+      "street": "flop",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 15847,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent profile suggests checking, and the EV of checking (62.89) is higher than the EV of betting (28.92)."
+    },
+    {
+      "spot": 10,
+      "street": "turn",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h",
+        "2c"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 14646,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent's profile suggests checking is the best play given their style and the marginal value of bluffing."
+    },
+    {
+      "spot": 11,
+      "street": "preflop",
+      "hand": "44",
+      "board": [],
+      "flags": [
+        "close call: realised equity 26% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "fold",
+      "code": "call",
+      "regret_chips": 7.84,
+      "code_regret_chips": 7.84,
+      "latency_ms": 30487,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "close call: realised equity 26% vs price 25%"
+    },
+    {
+      "spot": 12,
+      "street": "preflop",
+      "hand": "AKo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 27% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 30726,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The EV of calling is 4.42 chips, which is better than the required 2.5 chips. The opponent profiles suggest that calling is a good strategy given the styles of the opponents."
+    },
+    {
+      "spot": 13,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "bluff spot: light 3-bet"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "raise_1.0pot",
+      "best": "raise_0.5pot",
+      "code": "raise_1.0pot",
+      "regret_chips": 12.65,
+      "code_regret_chips": 12.65,
+      "latency_ms": 22007,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs are recommended."
+    },
+    {
+      "spot": 14,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 32% vs price 33%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 415.42,
+      "code_regret_chips": 415.42,
+      "latency_ms": 22072,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs are recommended."
+    },
+    {
+      "spot": 15,
+      "street": "preflop",
+      "hand": "97o",
+      "board": [],
+      "flags": [],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 44.92,
+      "code_regret_chips": 44.92,
+      "latency_ms": 22504,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs are recommended."
+    },
+    {
+      "spot": 16,
+      "street": "preflop",
+      "hand": "K4o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 28.8,
+      "code_regret_chips": 28.8,
+      "latency_ms": 16789,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The raise has the highest EV of 32.15 chips, which is better than the required 30.77 chips. The opponent's style as a maniac suggests they may fold to a raise, increasing the chance of winning the pot."
+    },
+    {
+      "spot": 17,
+      "street": "flop",
+      "hand": "J6o",
+      "board": [
+        "3s",
+        "5d",
+        "Ks"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "bet_0.5pot",
+      "code": "check",
+      "regret_chips": 2.41,
+      "code_regret_chips": 2.41,
+      "latency_ms": 22645,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 18,
+      "street": "preflop",
+      "hand": "ATo",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 13648,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent model suggests folding with a made hand in this situation."
+    },
+    {
+      "spot": 19,
+      "street": "preflop",
+      "hand": "T9o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 29.11,
+      "code_regret_chips": 29.11,
+      "latency_ms": 21741,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs are recommended."
+    },
+    {
+      "spot": 20,
+      "street": "preflop",
+      "hand": "QQ",
+      "board": [],
+      "flags": [
+        "big pot: risks 99% of stack"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "raise_all-in",
+      "best": "raise_all-in",
+      "code": "raise_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 21021,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac who re-raises a lot (aggression factor >= 3), no raise-bluffs are recommended."
+    },
+    {
+      "spot": 21,
+      "street": "preflop",
+      "hand": "ATs",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 32%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 125.17,
+      "code_regret_chips": 125.17,
+      "latency_ms": 21892,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent's tight-aggressive style suggests they rarely fold, making a balanced bluff risky. The opponent's fold equity to a raise is 66%, and raising with 37% equity is profitable."
+    },
+    {
+      "spot": 22,
+      "street": "preflop",
+      "hand": "JTo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 24% vs price 21%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 1.61,
+      "code_regret_chips": 1.61,
+      "latency_ms": 24450,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac and Carl is a calling station. Raise to show value and avoid a potential bluffing situation."
+    },
+    {
+      "spot": 23,
+      "street": "river",
+      "hand": "JTo",
+      "board": [
+        "Jh",
+        "4s",
+        "3h",
+        "3c",
+        "2h"
+      ],
+      "flags": [
+        "big pot: risks 74% of stack"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "bet_all-in",
+      "best": "bet_all-in",
+      "code": "bet_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 22810,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "The opponent has a regular style with a VPIP of 34%, fold-to-bet rate of 4.2%, and no shown bluffs. The hand has showdown value, and the opponent's style suggests they are not a bluffing type. The EV of bluffing is low at 36% and the opponent's fold equity is 3.6%."
+    },
+    {
+      "spot": 24,
+      "street": "turn",
+      "hand": "K8o",
+      "board": [
+        "7h",
+        "4s",
+        "6d",
+        "8h"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 25331,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": "Max is a maniac and Tina is a tight-aggressive player. My hand is strong enough to call without fear of being bluff folded by Max, and I can exploit Tina's tendencies with a value bet."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "env": "sim",
+  "llm": "fake",
+  "model": "fake",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 199,
+  "net_chips": -2000,
+  "bb_per_100": -50.3,
+  "stop_reason": "busted",
+  "decisions": 299,
+  "flagged": 23,
+  "model_calls": 23,
+  "model_changed_code": 0,
+  "fallbacks": 0,
+  "bluffs": 1,
+  "bluff_hands_won_no_showdown": 1,
+  "median_model_latency_ms": 8,
+  "wall_seconds": 5.5,
+  "review": "Session review: 199 hands, net -2000 chips; bluffs 1 of 59 bets. A few hundred hands is mostly variance.",
+  "trace": "results/runs/sim-fake-20261202-011139.jsonl"
+}

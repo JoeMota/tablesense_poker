@@ -1,0 +1,602 @@
+{
+  "summary": {
+    "llm": "ollama",
+    "model": "llama3.2:3b",
+    "prompt": "v2",
+    "spots": 25,
+    "valid_pct": 16.0,
+    "followed_procedure_pct": 100.0,
+    "picks_best_ev_pct": 32.0,
+    "code_picks_best_ev_pct": 36.0,
+    "avg_regret_chips": 94.8,
+    "code_avg_regret_chips": 51.79,
+    "median_latency_ms": 12393
+  },
+  "rows": [
+    {
+      "spot": 0,
+      "street": "flop",
+      "hand": "52o",
+      "board": [
+        "5h",
+        "As",
+        "Ks"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "bet_0.5pot",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 40122,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 1,
+      "street": "preflop",
+      "hand": "76s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 22% vs price 21%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 10.88,
+      "code_regret_chips": 10.88,
+      "latency_ms": 11744,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 2,
+      "street": "preflop",
+      "hand": "QJo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 86.4,
+      "code_regret_chips": 86.4,
+      "latency_ms": 24979,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 3,
+      "street": "preflop",
+      "hand": "Q8s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 28% vs price 30%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 124.94,
+      "code_regret_chips": 124.94,
+      "latency_ms": 29187,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 4,
+      "street": "turn",
+      "hand": "ATs",
+      "board": [
+        "6h",
+        "4s",
+        "9c",
+        "Qs"
+      ],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 234.33,
+      "code_regret_chips": 234.33,
+      "latency_ms": 11663,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 5,
+      "street": "flop",
+      "hand": "K8o",
+      "board": [
+        "4s",
+        "6c",
+        "6s"
+      ],
+      "flags": [
+        "close call: realised equity 23% vs price 25%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 11976,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 6,
+      "street": "preflop",
+      "hand": "84s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 31% vs price 33%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 35.96,
+      "code_regret_chips": 35.96,
+      "latency_ms": 27076,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 7,
+      "street": "turn",
+      "hand": "JJ",
+      "board": [
+        "5d",
+        "Ad",
+        "2h",
+        "Kc"
+      ],
+      "flags": [
+        "close call: realised equity 28% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 75.99,
+      "code_regret_chips": 75.99,
+      "latency_ms": 11534,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 8,
+      "street": "preflop",
+      "hand": "Q2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 35% vs price 32%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 58.26,
+      "code_regret_chips": 58.26,
+      "latency_ms": 11083,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 9,
+      "street": "flop",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 24826,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis"
+      ],
+      "why": null
+    },
+    {
+      "spot": 10,
+      "street": "turn",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h",
+        "2c"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 33664,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 11,
+      "street": "preflop",
+      "hand": "44",
+      "board": [],
+      "flags": [
+        "close call: realised equity 26% vs price 25%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "fold",
+      "code": "call",
+      "regret_chips": 7.84,
+      "code_regret_chips": 7.84,
+      "latency_ms": 12393,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 12,
+      "street": "preflop",
+      "hand": "AKo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 27% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 42669,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 13,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "bluff spot: light 3-bet"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "raise_1.0pot",
+      "best": "raise_0.5pot",
+      "code": "raise_1.0pot",
+      "regret_chips": 12.65,
+      "code_regret_chips": 12.65,
+      "latency_ms": 50310,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis"
+      ],
+      "why": null
+    },
+    {
+      "spot": 14,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 32% vs price 33%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 415.42,
+      "code_regret_chips": 415.42,
+      "latency_ms": 24995,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 15,
+      "street": "preflop",
+      "hand": "97o",
+      "board": [],
+      "flags": [],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 44.92,
+      "code_regret_chips": 44.92,
+      "latency_ms": 10830,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 16,
+      "street": "preflop",
+      "hand": "K4o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 28.8,
+      "code_regret_chips": 28.8,
+      "latency_ms": 29237,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 17,
+      "street": "flop",
+      "hand": "J6o",
+      "board": [
+        "3s",
+        "5d",
+        "Ks"
+      ],
+      "flags": [],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "check",
+      "best": "bet_0.5pot",
+      "code": "check",
+      "regret_chips": 2.41,
+      "code_regret_chips": 2.41,
+      "latency_ms": 11050,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 18,
+      "street": "preflop",
+      "hand": "ATo",
+      "board": [],
+      "flags": [],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 11429,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 19,
+      "street": "preflop",
+      "hand": "T9o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "fold",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 29.11,
+      "code_regret_chips": 29.11,
+      "latency_ms": 30379,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 20,
+      "street": "preflop",
+      "hand": "QQ",
+      "board": [],
+      "flags": [
+        "big pot: risks 99% of stack"
+      ],
+      "valid": true,
+      "followed_procedure": true,
+      "picked": "raise_0.5pot",
+      "best": "raise_all-in",
+      "code": "raise_all-in",
+      "regret_chips": 1075.4,
+      "code_regret_chips": 0.0,
+      "latency_ms": 32785,
+      "tool_calls": [
+        "compare_options",
+        "bluff_analysis",
+        "opponent_profile",
+        "submit_decision"
+      ],
+      "why": null
+    },
+    {
+      "spot": 21,
+      "street": "preflop",
+      "hand": "ATs",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 32%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 125.17,
+      "code_regret_chips": 125.17,
+      "latency_ms": 11082,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 22,
+      "street": "preflop",
+      "hand": "JTo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 24% vs price 21%"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 1.61,
+      "code_regret_chips": 1.61,
+      "latency_ms": 11708,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 23,
+      "street": "river",
+      "hand": "JTo",
+      "board": [
+        "Jh",
+        "4s",
+        "3h",
+        "3c",
+        "2h"
+      ],
+      "flags": [
+        "big pot: risks 74% of stack"
+      ],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "bet_all-in",
+      "best": "bet_all-in",
+      "code": "bet_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 11078,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    },
+    {
+      "spot": 24,
+      "street": "turn",
+      "hand": "K8o",
+      "board": [
+        "7h",
+        "4s",
+        "6d",
+        "8h"
+      ],
+      "flags": [],
+      "valid": false,
+      "followed_procedure": true,
+      "picked": "call",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 12101,
+      "tool_calls": [
+        "compare_options"
+      ],
+      "why": null
+    }
+  ]
+}

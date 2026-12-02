@@ -1,0 +1,9 @@
+random            -1453.2 bb/100  ±73.4  (40000 hands)
+always-call       -1303.3 bb/100  ±74.9  (40000 hands)
+bot-tag            +160.8 bb/100  ±261.1  (40000 hands)
+agent-nobluff      +332.2 bb/100  ±212.9  (40000 hands)
+agent              +187.2 bb/100  ±215.2  (40000 hands)
+paired: random          minus agent-nobluff:  -1785.4 bb/100 ±223.4
+paired: always-call     minus agent-nobluff:  -1635.5 bb/100 ±222.6
+paired: bot-tag         minus agent-nobluff:   -171.4 bb/100 ±306.8
+paired: agent           minus agent-nobluff:   -145.0 bb/100 ±173.6

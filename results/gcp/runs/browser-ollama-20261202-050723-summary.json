@@ -1,0 +1,42 @@
+{
+  "env": "browser",
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 60,
+  "net_chips": 2797,
+  "bb_per_100": 233.1,
+  "stop_reason": "hand limit 60 reached",
+  "decisions": 91,
+  "flagged": 6,
+  "model_calls": 6,
+  "model_changed_code": 0,
+  "fallbacks": 3,
+  "bluffs": 1,
+  "bluff_hands_won_no_showdown": 1,
+  "median_model_latency_ms": 24174,
+  "wall_seconds": 352.0,
+  "review": "In the poker session, the player had 60 hands, resulting in a net gain of 2797 big blinds (BBs). The session included 1 bluff attempt, which resulted in a net gain of 30 BBs. The player's risk management plan was effectively utilized, with a stop loss set at 50 BBs and a stop win at 300 BBs. The session had no hands left for the risk plan to be paused. The player's decision-making was efficient, with a bluff rate of 4.8% and a win rate of 1 out of 1 bluffs attempted. The session was within expected variance based on the player's historical performance and risk management strategy.",
+  "trace": "results/runs/browser-ollama-20261202-050723.jsonl",
+  "run_id": "browser-ollama-20261202-050723",
+  "model_latency_ms": {
+    "p50": 24174,
+    "p90": 28291,
+    "max": 28291
+  },
+  "code_decide_ms_p50": 16,
+  "tokens_in": 21420,
+  "tokens_out": 701,
+  "tool_usage": {
+    "compare_options": 6,
+    "bluff_analysis": 5,
+    "opponent_profile": 7,
+    "submit_decision": 6
+  },
+  "agreement_rate": 1.0,
+  "failed_clicks": 0,
+  "showdowns": 29,
+  "hands_won": 15,
+  "final_stack": 4797
+}

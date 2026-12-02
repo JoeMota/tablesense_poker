@@ -1,0 +1,10 @@
+('all',) n 52 net/bluff 29.5 win% 67
+('bluff', 'flop') n 36 net/bluff 7.1 win% 64
+('opp', 'Rocky') n 33 net/bluff 88.1 win% 79
+('opp', 'Tina') n 17 net/bluff -47.1 win% 53
+('bluff', 'turn') n 9 net/bluff 47.1 win% 78
+('semi-bluff', 'flop') n 3 net/bluff -7.7 win% 67
+('semi-bluff', 'turn') n 3 net/bluff 305.7 win% 100
+('opp', 'Carl') n 1 net/bluff -40.0 win% 0
+('bluff', 'river') n 1 net/bluff -40.0 win% 0
+('opp', 'Max') n 1 net/bluff -534.0 win% 0

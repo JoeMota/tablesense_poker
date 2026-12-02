@@ -1,20 +1,40 @@
 # TableSense Poker: a No-Limit Hold'em agent that plays in a real browser
 
-CS 5390 Agentic AI capstone, phase 2. An agent that sits at a play-money No-Limit Texas Hold'em
-table in a real Chromium browser, reads the table from the page, works out its equity against each
-opponent's estimated range, models every opponent from the hands it has watched, decides whether a
-bluff is profitable and how big it should be, clicks the button, checks the click landed, logs every
-decision with its reasons, and asks a **local small language model** with a toolbox of poker
-calculators whenever a spot is a genuine judgment call.
+CS 4390/5390 Agentic AI capstone. An agent that plays play-money No-Limit Texas Hold'em in a real
+Chromium browser: it reads the table from the page, works out its equity against each opponent's
+estimated range, models every opponent from the hands it has watched, decides whether a bluff is
+profitable and how big it should be, clicks the button, checks the click landed, and logs every
+decision with its reasons. On close calls it asks a **local small language model (Qwen 2.5 3B via
+Ollama, CPU only, offline)** that works through a toolbox of poker calculators.
 
-It reuses the architecture of `../blackjack-agent` (LangGraph state machine, SLM tool loop with
-validated answers, Playwright environment, offline simulator, SQLite memory, JSONL traces).
+It plays two tables:
 
-> **Target table: self-hosted, play money only.** Real-money sites, and the play-money rooms of the
-> big operators, forbid bots in their terms. So the agent plays the **TableSense Poker Room**, a
-> web table this project runs locally (`pkagent/server`) with four CPU opponents. The agent only
-> sees it through the browser, like a person would, and the server never sends hidden cards to the
-> page. Pointing the browser environment at another site would mean writing a new `perceive.js`.
+* **247freepoker.com** (public site, free play chips, computer opponents only, no sign-in). The game
+  is a canvas; the agent reads the game's own display objects (`pkagent/browser/perceive247.js`) and
+  clicks with the mouse like a player (`pkagent/browser/env247poker.py`).
+* **TableSense Poker Room**, a self-hosted web table (`pkagent/server`) with four CPU opponents, used
+  for repeatable experiments. The server never sends hidden cards to the page.
+
+No real money is involved anywhere. Real-money sites forbid bots, and the agent is not built for them.
+
+### Capstone deliverables at a glance
+
+| What | Where |
+|---|---|
+| Slides (3, editable) and PDF | `deliverables/TableSense_Poker_slides.pptx`, `.pdf` (references and AI credits in the slide notes) |
+| Video script with shot list | `deliverables/video_script.md` (the silent screen recording is `deliverables/TableSense_Poker_demo_silent.mp4`, distributed separately) |
+| Measured results | `results/gcp/` (first Google Cloud run), `results/pass2/` (Cloud Shell second pass), summarised under [Results](#results) |
+| Reproduce | [Setup](#setup), [Run](#run) and [Reproducing the capstone results](#reproducing-the-capstone-results) |
+| Credits (reused work, AI assistance) | [Credits](#credits) |
+
+### Why a small model
+
+The agent has to run beside the browser, all day, with no per-call cost and no game data leaving the
+machine. A 3B model in Ollama runs offline on an ordinary CPU (no GPU: Google Cloud e2-standard-8 and
+Cloud Shell's 4 vCPU). The tradeoffs are slow calls (20-130 s on CPU) and weak arithmetic. The design
+answers both: code plays the routine 90%+ of moves in about 50 ms and does all the maths in tools; the
+model only judges flagged close calls; every answer is checked, repaired or vetoed, and the code's move
+is the fallback. Llama 3.2 3B was tested as the alternative and produced far fewer valid answers (16%).
 
 ## Components
 
@@ -174,6 +194,30 @@ but small (+12.5 bb). For model-judged spots the tool sequence was almost always
 proposal, the bluff engine's numbers and every tool call with its result) and
 `bets_and_bluffs.csv` has one row per bet with its tools, target and outcome.
 
+### Second pass in Google Cloud Shell (fixes applied, live site, ablations)
+
+Run in Cloud Shell (4 vCPU, 15 GB RAM, no GPU) with `scripts/cloudshell_run.sh`. Several jobs shared
+the 4 vCPUs, so model latencies here are 2-5x the VM's. Files: `results/pass2/`.
+
+| Run | Hands | Result | Notes |
+|---|---|---|---|
+| 247freepoker.com, code only (first try) | 21 | scored as -241 bb, **wrong** | found a bug: won pots were read before the payout landed, so they counted as losses and the stop-loss fired. Fixed in `env247poker.py` (wait until chips are conserved) |
+| 247freepoker.com, Qwen 2.5 3B agent | 40 | +128 chips, +64 bb (+160 bb/100) | 111 decisions, 3 model calls (median 132 s), finished at the hand limit, never an illegal action |
+| 247freepoker.com, code only (after the fix) | 39 | +257 chips (+128 bb, 39 hands) | same site and settings |
+| Simulated table, Qwen 2.5 3B (seed 11) | 7 | -1,606 chips, stopped by the stop-loss | **new failure**: see below |
+| Simulated table, Qwen + bluff veto (seed 11) | pending | pending | running |
+| Benchmark, Qwen 2.5 3B, tools + answer fix | 25 spots | 92% legal, 84% best-EV | code alone 36% best-EV |
+| Benchmark, Qwen 2.5 3B, **no tools** (ablation) | 25 spots | 100% legal, 0% best-EV | provisional (15 of 25 spots): raises or shoves all-in on every spot, 11 of 15 all-in |
+
+**The obedient-model failure.** Once its answers were accepted, Qwen changed the code's move 3 of 3
+times in the next simulated session, each time to the option `compare_options` rated highest. All
+three were bluff raises; two went into a calling station although `bluff_analysis` had returned
+`recommend: false` ("a calling station is in the hand"). The tool's fold-equity estimate is crude
+(it rated a preflop all-in with K♣J♠ at +453 chips), and the model copied it. The risk manager's
+stop-loss ended the session. The fix is a **bluff veto** (`bluff_veto` in `pkagent/graph.py`): the
+model may not turn a fold, check or call into a bluff unless `bluff_analysis` recommended one. On
+that log the veto would have blocked both raises into the calling station (-1,476 of the -1,606).
+
 ### SLM judgment benchmark
 
 `scripts/benchmark_slm.py` collects 40 flagged spots from simulation (after a 150-hand warm-up so
@@ -261,6 +305,34 @@ Useful flags: `--headless`, `--min-action-delay`, `--trials` (Monte Carlo trials
 estimate), `--no-bluff`, `--prompt v1|v2`, `--no-plan-llm`, `--url` (a table that is already running),
 `--chrome` (browser binary).
 
+## Reproducing the capstone results
+
+Everything ran on Google Cloud with CPU only. Approximate wall times are for the hardware named.
+
+1. **First pass on a throwaway VM** (e2-standard-8, 8 vCPU, about $0.27/hour, deletes itself after 3 h at
+   most). In Cloud Shell, from this folder: `bash scripts/gcp_cloudshell_run.sh`. It creates the VM, installs
+   Ollama, pulls `qwen2.5:3b` and `llama3.2:3b`, runs the tests, the 25-spot benchmark for both models and
+   both prompts, the 150-hand simulated sessions (Qwen, Llama, code only, seed 11), the self-hosted browser
+   session and the analysis, then copies `results/` back. About 25 minutes. Output: `results/gcp/`.
+2. **Second pass in Cloud Shell itself** (free, 4 vCPU):
+   ```bash
+   python3 -m venv /tmp/venv && . /tmp/venv/bin/activate && pip install -r requirements.txt
+   python -m playwright install --with-deps chromium && python -m playwright install ffmpeg
+   curl -fsSL https://ollama.com/install.sh | sh          # needs zstd: sudo apt-get install -y zstd
+   OLLAMA_MODELS=/tmp/ollama ollama serve &  OLLAMA_MODELS=/tmp/ollama ollama pull qwen2.5:3b
+   bash scripts/cloudshell_run.sh                        # 247 live (code only, Qwen), benchmark, sims, analysis
+   python scripts/benchmark_slm.py --llm ollama --model qwen2.5:3b --n 25 --prompt notools   # ablation
+   ```
+3. **Analysis** of any set of runs: `python scripts/analyze_runs.py results/pass2/runs --out results/pass2/analysis`
+   writes CSV tables (sessions, hands, decisions, tool calls, model steps, bets_and_bluffs), `report.md`
+   with example hands narrated step by step, and charts.
+4. **Screen recording** of a live session with the agent's reasoning shown on the page:
+   `RECORD_VIDEO_DIR=video python scripts/run_agent.py --env 247 --headless --llm ollama --hands 20`
+   (one `.webm` per session; captions show each decision, its source and the tools used).
+
+The benchmark spots are deterministic (seeded simulation), so every model and prompt sees the same 25
+spots. Model outputs vary run to run; the JSON files keep every answer and its latency.
+
 ## Limitations
 
 * **Small models are slow and often answer in the wrong format (failure found and handled).** On CPU,
@@ -276,6 +348,9 @@ estimate), `--no-bluff`, `--prompt v1|v2`, `--no-plan-llm`, `--url` (a table tha
   the Qwen agent +161 bb/100 (one hand where the model changed the move accounts for most of the gap;
   150 hands is far too few to separate them statistically). The model's value here is the logged,
   readable reason for each close call, not extra profit.
+* **An obedient small model copies its tools' mistakes.** With answers accepted, Qwen picks the option
+  `compare_options` rates highest, and that EV model is crude about fold equity. The bluff veto and the
+  risk manager contain this, but a better EV tool would be the real fix.
 * The bluff engine does not show a measurable win-rate gain at this table (see above).
 * The CPU opponents are simple rule-based bots with fixed styles, so the large positive win rates
   mean "exploits these bots", not "beats people". Their styles do not adapt to the agent.
@@ -290,8 +365,15 @@ estimate), `--no-bluff`, `--prompt v1|v2`, `--no-plan-llm`, `--url` (a table tha
 
 ## Credits
 
+* Models (downloaded by Ollama, not included here): Qwen2.5-3B-Instruct (`ollama pull qwen2.5:3b`,
+  Apache 2.0, Qwen Team, Alibaba) and Llama 3.2 3B (`ollama pull llama3.2:3b`, Llama 3.2 Community
+  License, Meta).
 * Libraries: LangGraph and LangChain Core (agent graph, tool calling), langchain-ollama, Ollama,
-  Playwright, eval7 and treys (hand evaluation), pytest.
+  Playwright, eval7 and treys (hand evaluation), matplotlib, pytest.
+* Game: 247freepoker.com (free play chips, computer opponents). We only read what the page shows
+  and click like a player; no real money, no accounts.
+* Related work cited in the slides: Brown & Sandholm, Libratus (Science 2018) and Pluribus (Science
+  2019); Zhuang et al., PokerBench (AAAI 2025); Yao et al., ReAct (ICLR 2023).
 * Poker concepts used (standard theory, not copied code): pot odds, minimum defence frequency,
   optimal bluff-to-value ratio bet/(pot+2·bet), geometric bet sizing, VPIP/PFR/AF opponent stats.
 * The hand ranking is generated by this project (`scripts/gen_hand_ranking.py`).

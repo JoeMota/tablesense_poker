@@ -1,0 +1,42 @@
+{
+  "env": "247",
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 40,
+  "net_chips": 128,
+  "bb_per_100": 160.0,
+  "stop_reason": "hand limit 40 reached",
+  "decisions": 111,
+  "flagged": 3,
+  "model_calls": 3,
+  "model_changed_code": 0,
+  "fallbacks": 0,
+  "bluffs": 0,
+  "bluff_hands_won_no_showdown": 0,
+  "median_model_latency_ms": 131589,
+  "wall_seconds": 1965.1,
+  "review": "In this poker session, the player had 40 hands, resulting in a net gain of 128 big blinds (BBs) out of 1128 starting stack. The session had no hands with bluffs, and the player's decisions were mostly standard (98 hands) with some value bets (13 hands). The risk management plan was followed, with no hands exceeding the risk limits. The player's brain activity showed 111 decisions made, with 3 flagged and no bluffs attempted. The session was within expected variance, as the player's net BBs were 64.0, and no tilt pauses were triggered.",
+  "trace": "/home/user/tablesense-poker-results/results/pass2/runs/247-ollama-20261202-185707.jsonl",
+  "run_id": "247-ollama-20261202-185707",
+  "model_latency_ms": {
+    "p50": 131589,
+    "p90": 135727,
+    "max": 135727
+  },
+  "code_decide_ms_p50": 41,
+  "tokens_in": 10237,
+  "tokens_out": 331,
+  "tool_usage": {
+    "compare_options": 3,
+    "bluff_analysis": 3,
+    "opponent_profile": 4,
+    "submit_decision": 3
+  },
+  "agreement_rate": 1.0,
+  "failed_clicks": 18,
+  "showdowns": 35,
+  "hands_won": 3,
+  "final_stack": 1128
+}

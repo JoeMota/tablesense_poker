@@ -1,0 +1,42 @@
+{
+  "env": "sim",
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 7,
+  "net_chips": -1606,
+  "bb_per_100": -1147.1,
+  "stop_reason": "stop-loss: down 80 bb",
+  "decisions": 10,
+  "flagged": 3,
+  "model_calls": 3,
+  "model_changed_code": 3,
+  "fallbacks": 0,
+  "bluffs": 3,
+  "bluff_hands_won_no_showdown": 0,
+  "median_model_latency_ms": 131124,
+  "wall_seconds": 546.2,
+  "review": "The poker session resulted in a net loss of 1606 big blinds (BBs), with a total of 7 hands played. The session included 2 bluffs, which resulted in a net loss of 3072 BBs. The session had a net BB loss of -80.3, with 3 bluffs and 1 value bet. The session was within the risk plan's parameters, with a stop loss of 50 BBs and a stop win of 300 BBs. The session had 3 bluffs and 1 value bet, with a bluff share of 75%. The session was within variance, as the results were within the risk plan's parameters.",
+  "trace": "/home/user/tablesense-poker-results/results/pass2/runs/sim-ollama-20261202-193003.jsonl",
+  "run_id": "sim-ollama-20261202-193003",
+  "model_latency_ms": {
+    "p50": 131124,
+    "p90": 167641,
+    "max": 167641
+  },
+  "code_decide_ms_p50": 42,
+  "tokens_in": 14667,
+  "tokens_out": 405,
+  "tool_usage": {
+    "compare_options": 3,
+    "bluff_analysis": 3,
+    "opponent_profile": 3,
+    "submit_decision": 3
+  },
+  "agreement_rate": 0.0,
+  "failed_clicks": 0,
+  "showdowns": 5,
+  "hands_won": 0,
+  "final_stack": 394
+}

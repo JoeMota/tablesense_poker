@@ -1,0 +1,1088 @@
+== Wed Dec  2 06:22:51 PM UTC 2026 pass 2 on cloudshell, 4 vCPU
+NAME          ID              SIZE      MODIFIED      
+qwen2.5:3b    357c53fb659c    1.9 GB    8 minutes ago    
+== 247freepoker.com live, code only, 40 hands
+== SLM benchmark qwen2.5:3b v2 (with option-key normalisation)
+[1/25] flop    52o  code=bet_0.5pot     model=bet_0.5pot     best=bet_0.5pot     155183 ms
+[2/25] preflop 76s  code=call           model=fold           best=raise_0.5pot   144695 ms
+[3/25] preflop QJo  code=fold           model=raise_0.5pot   best=raise_0.5pot   93625 ms
+[4/25] preflop Q8s  code=fold           model=raise_0.5pot   best=raise_0.5pot   97667 ms
+[5/25] turn    ATs  code=fold           model=raise_0.5pot   best=raise_0.5pot   101366 ms
+[6/25] flop    K8o  code=fold           model=fold           best=fold           132254 ms
+{
+  "env": "247",
+  "llm": "none",
+  "model": "none",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 21,
+  "net_chips": -482,
+  "bb_per_100": -1147.6,
+  "stop_reason": "stop-loss: down 222 bb",
+  "decisions": 52,
+  "flagged": 5,
+  "model_calls": 0,
+  "model_changed_code": 0,
+  "fallbacks": 0,
+  "bluffs": 2,
+  "bluff_hands_won_no_showdown": 0,
+  "median_model_latency_ms": 0,
+  "wall_seconds": 742.7,
+  "review": "",
+  "trace": "/home/user/tablesense-poker-results/results/pass2/runs/247-none-20261202-182252.jsonl",
+  "run_id": "247-none-20261202-182252",
+  "model_latency_ms": {
+    "p50": 0,
+    "p90": 0,
+    "max": 0
+  },
+  "code_decide_ms_p50": 81,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_usage": {},
+  "agreement_rate": 0.0,
+  "failed_clicks": 0,
+  "showdowns": 0,
+  "hands_won": 0,
+  "final_stack": 555
+}
+
+real	12m32.940s
+user	1m14.229s
+sys	0m17.784s
+[7/25] preflop 84s  code=fold           model=raise_0.5pot   best=raise_0.5pot   68528 ms
+[8/25] turn    JJ   code=fold           model=raise_0.5pot   best=raise_0.5pot   61815 ms
+[9/25] preflop Q2s  code=call           model=raise_0.5pot   best=raise_0.5pot   41639 ms
+[10/25] flop    AJo  code=check          model=check          best=check          70044 ms
+[11/25] turn    AJo  code=check          model=check          best=check          73869 ms
+[12/25] preflop 44   code=call           model=None           best=fold           137799 ms
+[13/25] preflop AKo  code=call           model=call           best=call           62842 ms
+[14/25] preflop A2s  code=raise_1.0pot   model=check          best=raise_0.5pot   66265 ms
+[15/25] preflop A2s  code=fold           model=raise_0.5pot   best=raise_0.5pot   66061 ms
+[16/25] preflop 97o  code=fold           model=raise_0.5pot   best=raise_0.5pot   40436 ms
+[17/25] preflop K4o  code=call           model=raise_0.5pot   best=raise_0.5pot   63654 ms
+[18/25] flop    J6o  code=check          model=check          best=bet_0.5pot     63316 ms
+[19/25] preflop ATo  code=fold           model=fold           best=fold           83770 ms
+[20/25] preflop T9o  code=fold           model=raise_0.5pot   best=raise_0.5pot   63337 ms
+[21/25] preflop QQ   code=raise_all-in   model=raise_all-in   best=raise_all-in   60700 ms
+[22/25] preflop ATs  code=call           model=raise_0.5pot   best=raise_0.5pot   68743 ms
+[23/25] preflop JTo  code=call           model=raise_0.5pot   best=raise_0.5pot   77825 ms
+[24/25] river   JTo  code=bet_all-in     model=bet_all-in     best=bet_all-in     63501 ms
+[25/25] turn    K8o  code=call           model=call           best=call           79845 ms
+{
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "spots": 25,
+  "valid_pct": 92.0,
+  "followed_procedure_pct": 100.0,
+  "picks_best_ev_pct": 84.0,
+  "code_picks_best_ev_pct": 36.0,
+  "avg_regret_chips": 1.1,
+  "code_avg_regret_chips": 51.79,
+  "median_latency_ms": 68743
+}
+
+real	34m13.560s
+user	1m29.235s
+sys	0m18.239s
+== 247freepoker.com live, qwen2.5:3b, 40 hands
+{
+  "env": "247",
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 40,
+  "net_chips": 128,
+  "bb_per_100": 160.0,
+  "stop_reason": "hand limit 40 reached",
+  "decisions": 111,
+  "flagged": 3,
+  "model_calls": 3,
+  "model_changed_code": 0,
+  "fallbacks": 0,
+  "bluffs": 0,
+  "bluff_hands_won_no_showdown": 0,
+  "median_model_latency_ms": 131589,
+  "wall_seconds": 1965.1,
+  "review": "In this poker session, the player had 40 hands, resulting in a net gain of 128 big blinds (BBs) out of 1128 starting stack. The session had no hands with bluffs, and the player's decisions were mostly standard (98 hands) with some value bets (13 hands). The risk management plan was followed, with no hands exceeding the risk limits. The player's brain activity showed 111 decisions made, with 3 flagged and no bluffs attempted. The session was within expected variance, as the player's net BBs were 64.0, and no tilt pauses were triggered.",
+  "trace": "/home/user/tablesense-poker-results/results/pass2/runs/247-ollama-20261202-185707.jsonl",
+  "run_id": "247-ollama-20261202-185707",
+  "model_latency_ms": {
+    "p50": 131589,
+    "p90": 135727,
+    "max": 135727
+  },
+  "code_decide_ms_p50": 41,
+  "tokens_in": 10237,
+  "tokens_out": 331,
+  "tool_usage": {
+    "compare_options": 3,
+    "bluff_analysis": 3,
+    "opponent_profile": 4,
+    "submit_decision": 3
+  },
+  "agreement_rate": 1.0,
+  "failed_clicks": 18,
+  "showdowns": 35,
+  "hands_won": 3,
+  "final_stack": 1128
+}
+
+real	32m56.748s
+user	2m2.353s
+sys	0m30.055s
+== sim, qwen2.5:3b, seed 11, 150 hands
+{
+  "env": "sim",
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "v2",
+  "bluff_engine": true,
+  "hands": 7,
+  "net_chips": -1606,
+  "bb_per_100": -1147.1,
+  "stop_reason": "stop-loss: down 80 bb",
+  "decisions": 10,
+  "flagged": 3,
+  "model_calls": 3,
+  "model_changed_code": 3,
+  "fallbacks": 0,
+  "bluffs": 3,
+  "bluff_hands_won_no_showdown": 0,
+  "median_model_latency_ms": 131124,
+  "wall_seconds": 546.2,
+  "review": "The poker session resulted in a net loss of 1606 big blinds (BBs), with a total of 7 hands played. The session included 2 bluffs, which resulted in a net loss of 3072 BBs. The session had a net BB loss of -80.3, with 3 bluffs and 1 value bet. The session was within the risk plan's parameters, with a stop loss of 50 BBs and a stop win of 300 BBs. The session had 3 bluffs and 1 value bet, with a bluff share of 75%. The session was within variance, as the results were within the risk plan's parameters.",
+  "trace": "/home/user/tablesense-poker-results/results/pass2/runs/sim-ollama-20261202-193003.jsonl",
+  "run_id": "sim-ollama-20261202-193003",
+  "model_latency_ms": {
+    "p50": 131124,
+    "p90": 167641,
+    "max": 167641
+  },
+  "code_decide_ms_p50": 42,
+  "tokens_in": 14667,
+  "tokens_out": 405,
+  "tool_usage": {
+    "compare_options": 3,
+    "bluff_analysis": 3,
+    "opponent_profile": 3,
+    "submit_decision": 3
+  },
+  "agreement_rate": 0.0,
+  "failed_clicks": 0,
+  "showdowns": 5,
+  "hands_won": 0,
+  "final_stack": 394
+}
+
+real	9m8.393s
+user	0m2.524s
+sys	0m0.307s
+[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠦ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠧ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠇ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠏ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   0% ▕                  ▏  47 KB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   0% ▕                  ▏ 1.8 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   0% ▕                 ▏ 10.0 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   1% ▕                  ▏  24 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   2% ▕                  ▏  32 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   2% ▕                  ▏  43 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   3% ▕                  ▏  56 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   3% ▕                  ▏  60 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   4% ▕                  ▏  73 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   4% ▕                  ▏  82 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   4% ▕                  ▏  87 MB/2.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   5% ▕                  ▏ 100 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   5% ▕                  ▏ 109 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   6% ▕█                 ▏ 114 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   6% ▕█                 ▏ 122 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   6% ▕█                 ▏ 129 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   7% ▕█                 ▏ 131 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   7% ▕█                 ▏ 139 MB/2.0 GB   93 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   7% ▕█                 ▏ 146 MB/2.0 GB   93 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   7% ▕█                 ▏ 151 MB/2.0 GB   93 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   8% ▕█                 ▏ 157 MB/2.0 GB   93 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   8% ▕█                 ▏ 164 MB/2.0 GB   80 MB/s     23s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   8% ▕█                 ▏ 166 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   9% ▕█                 ▏ 172 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   9% ▕█                 ▏ 176 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   9% ▕█                 ▏ 179 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   9% ▕█                 ▏ 184 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   9% ▕█                 ▏ 189 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:   9% ▕█                 ▏ 190 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  10% ▕█                 ▏ 196 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  10% ▕█                 ▏ 200 MB/2.0 GB   80 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  10% ▕█                 ▏ 202 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  10% ▕█                 ▏ 206 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  10% ▕█                 ▏ 210 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  11% ▕█                 ▏ 212 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  11% ▕█                 ▏ 216 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  11% ▕█                 ▏ 221 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  11% ▕█                 ▏ 223 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  11% ▕██                ▏ 226 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  11% ▕██                ▏ 230 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 232 MB/2.0 GB   67 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 235 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 238 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 240 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 244 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 247 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 249 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  12% ▕██                ▏ 252 MB/2.0 GB   58 MB/s     30s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 255 MB/2.0 GB   58 MB/s     29s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 256 MB/2.0 GB   58 MB/s     29s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 259 MB/2.0 GB   58 MB/s     29s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 262 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 263 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 266 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 268 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  13% ▕██                ▏ 270 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 272 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 275 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 276 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 278 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 280 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 281 MB/2.0 GB   52 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 284 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 286 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 287 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 289 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  14% ▕██                ▏ 291 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 292 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 294 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 296 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 298 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 300 MB/2.0 GB   47 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 302 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 303 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 305 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 307 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 308 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 310 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  15% ▕██                ▏ 312 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 313 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 315 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 317 MB/2.0 GB   43 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 318 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 320 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 322 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 324 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 327 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 330 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  16% ▕██                ▏ 332 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕██                ▏ 335 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 337 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 339 MB/2.0 GB   39 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 342 MB/2.0 GB   38 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 345 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 346 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 349 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  17% ▕███               ▏ 352 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 353 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 355 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 358 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 360 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 362 MB/2.0 GB   38 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 365 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 367 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  18% ▕███               ▏ 370 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 373 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 375 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 378 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 382 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 383 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 387 MB/2.0 GB   30 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 390 MB/2.0 GB   30 MB/s     53s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  19% ▕███               ▏ 392 MB/2.0 GB   30 MB/s     53s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 395 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 398 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 400 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 404 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 407 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 408 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  20% ▕███               ▏ 411 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 415 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 416 MB/2.0 GB   25 MB/s    1m2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 419 MB/2.0 GB   25 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 423 MB/2.0 GB   24 MB/s    1m5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 424 MB/2.0 GB   24 MB/s    1m5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 428 MB/2.0 GB   24 MB/s    1m5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 432 MB/2.0 GB   24 MB/s    1m5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  21% ▕███               ▏ 434 MB/2.0 GB   24 MB/s    1m5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  22% ▕███               ▏ 438 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  22% ▕███               ▏ 442 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  22% ▕███               ▏ 444 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  22% ▕███               ▏ 447 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  22% ▕████              ▏ 451 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  22% ▕████              ▏ 453 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  23% ▕████              ▏ 457 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  23% ▕████              ▏ 461 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  23% ▕████              ▏ 463 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  23% ▕████              ▏ 467 MB/2.0 GB   24 MB/s    1m4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  23% ▕████              ▏ 471 MB/2.0 GB   24 MB/s    1m3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  23% ▕████              ▏ 472 MB/2.0 GB   24 MB/s    1m3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 476 MB/2.0 GB   24 MB/s    1m3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 480 MB/2.0 GB   24 MB/s    1m3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 482 MB/2.0 GB   24 MB/s    1m3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 485 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 489 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 490 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  24% ▕████              ▏ 493 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 497 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 498 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 501 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 504 MB/2.0 GB   24 MB/s    1m1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 505 MB/2.0 GB   24 MB/s    1m0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 508 MB/2.0 GB   24 MB/s    1m0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 511 MB/2.0 GB   25 MB/s     59s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  25% ▕████              ▏ 512 MB/2.0 GB   25 MB/s     59s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 516 MB/2.0 GB   25 MB/s     59s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 519 MB/2.0 GB   25 MB/s     59s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 520 MB/2.0 GB   25 MB/s     59s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 523 MB/2.0 GB   25 MB/s     58s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 527 MB/2.0 GB   25 MB/s     58s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 529 MB/2.0 GB   25 MB/s     58s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  26% ▕████              ▏ 532 MB/2.0 GB   25 MB/s     58s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  27% ▕████              ▏ 536 MB/2.0 GB   25 MB/s     58s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  27% ▕████              ▏ 538 MB/2.0 GB   25 MB/s     58s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  27% ▕████              ▏ 541 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  27% ▕████              ▏ 545 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  27% ▕████              ▏ 547 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  27% ▕████              ▏ 551 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕████              ▏ 555 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕████              ▏ 556 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕████              ▏ 559 MB/2.0 GB   26 MB/s     55s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕█████             ▏ 564 MB/2.0 GB   26 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕█████             ▏ 566 MB/2.0 GB   26 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕█████             ▏ 569 MB/2.0 GB   26 MB/s     54s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕█████             ▏ 573 MB/2.0 GB   28 MB/s     51s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  28% ▕█████             ▏ 575 MB/2.0 GB   28 MB/s     51s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  29% ▕█████             ▏ 579 MB/2.0 GB   28 MB/s     51s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  29% ▕█████             ▏ 583 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  29% ▕█████             ▏ 585 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  29% ▕█████             ▏ 589 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  29% ▕█████             ▏ 592 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  29% ▕█████             ▏ 594 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 597 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 601 MB/2.0 GB   28 MB/s     50s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 602 MB/2.0 GB   28 MB/s     49s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 605 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 608 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 610 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  30% ▕█████             ▏ 613 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 616 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 617 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 620 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 623 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 624 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 627 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 630 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 631 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  31% ▕█████             ▏ 634 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 637 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 638 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 641 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 643 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 644 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 647 MB/2.0 GB   29 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 649 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 651 MB/2.0 GB   28 MB/s     48s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  32% ▕█████             ▏ 654 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  33% ▕█████             ▏ 658 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  33% ▕█████             ▏ 659 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  33% ▕█████             ▏ 666 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  33% ▕█████             ▏ 670 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  33% ▕██████            ▏ 673 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  34% ▕██████            ▏ 678 MB/2.0 GB   28 MB/s     47s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  34% ▕██████            ▏ 683 MB/2.0 GB   28 MB/s     46s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  34% ▕██████            ▏ 686 MB/2.0 GB   28 MB/s     46s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  34% ▕██████            ▏ 690 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  34% ▕██████            ▏ 696 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  35% ▕██████            ▏ 699 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  35% ▕██████            ▏ 704 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  35% ▕██████            ▏ 709 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  35% ▕██████            ▏ 711 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  35% ▕██████            ▏ 716 MB/2.0 GB   29 MB/s     44s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  36% ▕██████            ▏ 721 MB/2.0 GB   29 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  36% ▕██████            ▏ 723 MB/2.0 GB   29 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  36% ▕██████            ▏ 727 MB/2.0 GB   29 MB/s     43s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  36% ▕██████            ▏ 730 MB/2.0 GB   30 MB/s     42s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  36% ▕██████            ▏ 733 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 737 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 742 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 744 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 748 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 751 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 753 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  37% ▕██████            ▏ 757 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 760 MB/2.0 GB   30 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 762 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 764 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 766 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 768 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 771 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  38% ▕██████            ▏ 775 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  39% ▕██████            ▏ 777 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  39% ▕██████            ▏ 782 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  39% ▕███████           ▏ 787 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  39% ▕███████           ▏ 790 MB/2.0 GB   30 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  39% ▕███████           ▏ 794 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  40% ▕███████           ▏ 800 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  40% ▕███████           ▏ 802 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  40% ▕███████           ▏ 807 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  40% ▕███████           ▏ 812 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  40% ▕███████           ▏ 815 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  41% ▕███████           ▏ 822 MB/2.0 GB   31 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  41% ▕███████           ▏ 830 MB/2.0 GB   31 MB/s     37s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  41% ▕███████           ▏ 833 MB/2.0 GB   31 MB/s     37s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  42% ▕███████           ▏ 843 MB/2.0 GB   31 MB/s     37s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  42% ▕███████           ▏ 851 MB/2.0 GB   34 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  42% ▕███████           ▏ 854 MB/2.0 GB   34 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  43% ▕███████           ▏ 861 MB/2.0 GB   34 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  43% ▕███████           ▏ 869 MB/2.0 GB   34 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  43% ▕███████           ▏ 872 MB/2.0 GB   34 MB/s     33s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  44% ▕███████           ▏ 881 MB/2.0 GB   34 MB/s     32s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  44% ▕███████           ▏ 886 MB/2.0 GB   34 MB/s     32s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  44% ▕███████           ▏ 889 MB/2.0 GB   34 MB/s     32s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  44% ▕███████           ▏ 896 MB/2.0 GB   34 MB/s     32s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  45% ▕████████          ▏ 904 MB/2.0 GB   34 MB/s     32s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  45% ▕████████          ▏ 908 MB/2.0 GB   34 MB/s     32s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  46% ▕████████          ▏ 920 MB/2.0 GB   37 MB/s     28s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  46% ▕████████          ▏ 932 MB/2.0 GB   37 MB/s     28s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  46% ▕████████          ▏ 937 MB/2.0 GB   37 MB/s     28s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  47% ▕████████          ▏ 951 MB/2.0 GB   37 MB/s     28s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  48% ▕████████          ▏ 964 MB/2.0 GB   37 MB/s     27s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  48% ▕████████          ▏ 972 MB/2.0 GB   37 MB/s     27s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  49% ▕████████          ▏ 988 MB/2.0 GB   37 MB/s     27s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   37 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   37 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   37 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕████████          ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕█████████         ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕█████████         ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  50% ▕█████████         ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  51% ▕█████████         ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  51% ▕█████████         ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  51% ▕█████████         ▏ 1.0 GB/2.0 GB   44 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  52% ▕█████████         ▏ 1.0 GB/2.0 GB   46 MB/s     21s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  52% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  53% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  53% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  54% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  54% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  54% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  55% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  55% ▕█████████         ▏ 1.1 GB/2.0 GB   46 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  56% ▕██████████        ▏ 1.1 GB/2.0 GB   46 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  56% ▕██████████        ▏ 1.1 GB/2.0 GB   54 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  57% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  57% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  58% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  59% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  60% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     14s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  60% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     14s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  61% ▕██████████        ▏ 1.2 GB/2.0 GB   54 MB/s     14s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  61% ▕███████████       ▏ 1.2 GB/2.0 GB   54 MB/s     14s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  62% ▕███████████       ▏ 1.2 GB/2.0 GB   54 MB/s     14s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  63% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  63% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  64% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  64% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  64% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  65% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  65% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  65% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  66% ▕███████████       ▏ 1.3 GB/2.0 GB   63 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  67% ▕████████████      ▏ 1.3 GB/2.0 GB   63 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  67% ▕████████████      ▏ 1.4 GB/2.0 GB   63 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  67% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  68% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  68% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  68% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  69% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  69% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  69% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      8s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  70% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      8s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  70% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      8s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  70% ▕████████████      ▏ 1.4 GB/2.0 GB   69 MB/s      8s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  71% ▕████████████      ▏ 1.4 GB/2.0 GB   73 MB/s      8s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  71% ▕████████████      ▏ 1.4 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  71% ▕████████████      ▏ 1.4 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  72% ▕████████████      ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  72% ▕████████████      ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  72% ▕█████████████     ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  73% ▕█████████████     ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  73% ▕█████████████     ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  73% ▕█████████████     ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  73% ▕█████████████     ▏ 1.5 GB/2.0 GB   73 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  73% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      7s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  74% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  74% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  74% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  75% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  76% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  76% ▕█████████████     ▏ 1.5 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  77% ▕█████████████     ▏ 1.6 GB/2.0 GB   76 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  78% ▕██████████████    ▏ 1.6 GB/2.0 GB   76 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  78% ▕██████████████    ▏ 1.6 GB/2.0 GB   76 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  79% ▕██████████████    ▏ 1.6 GB/2.0 GB   83 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  80% ▕██████████████    ▏ 1.6 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  80% ▕██████████████    ▏ 1.6 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  81% ▕██████████████    ▏ 1.6 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  81% ▕██████████████    ▏ 1.6 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  81% ▕██████████████    ▏ 1.6 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  82% ▕██████████████    ▏ 1.7 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  83% ▕██████████████    ▏ 1.7 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  83% ▕██████████████    ▏ 1.7 GB/2.0 GB   83 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  84% ▕███████████████   ▏ 1.7 GB/2.0 GB   83 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  84% ▕███████████████   ▏ 1.7 GB/2.0 GB   88 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  85% ▕███████████████   ▏ 1.7 GB/2.0 GB   88 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  85% ▕███████████████   ▏ 1.7 GB/2.0 GB   88 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  86% ▕███████████████   ▏ 1.7 GB/2.0 GB   88 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  86% ▕███████████████   ▏ 1.7 GB/2.0 GB   88 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  87% ▕███████████████   ▏ 1.8 GB/2.0 GB   88 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  87% ▕███████████████   ▏ 1.8 GB/2.0 GB   88 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  88% ▕███████████████   ▏ 1.8 GB/2.0 GB   88 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  88% ▕███████████████   ▏ 1.8 GB/2.0 GB   88 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  88% ▕███████████████   ▏ 1.8 GB/2.0 GB   88 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  88% ▕███████████████   ▏ 1.8 GB/2.0 GB   88 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  89% ▕███████████████   ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  89% ▕███████████████   ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  89% ▕███████████████   ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  89% ▕████████████████  ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  89% ▕████████████████  ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  90% ▕████████████████  ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  90% ▕████████████████  ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  91% ▕████████████████  ▏ 1.8 GB/2.0 GB   86 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  92% ▕████████████████  ▏ 1.8 GB/2.0 GB   86 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  92% ▕████████████████  ▏ 1.9 GB/2.0 GB   86 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   91 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  93% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   82 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕████████████████  ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  94% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   71 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  95% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  96% ▕█████████████████ ▏ 1.9 GB/2.0 GB   63 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  96% ▕█████████████████ ▏ 1.9 GB/2.0 GB   56 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  96% ▕█████████████████ ▏ 1.9 GB/2.0 GB   56 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  96% ▕█████████████████ ▏ 1.9 GB/2.0 GB   56 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  97% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  97% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  97% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  98% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  99% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  99% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff:  99% ▕█████████████████ ▏ 2.0 GB/2.0 GB   56 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[1Gpulling manifest [K
+pulling dde5aa3fc5ff: 100% ▕█████████████████ ▏ 2.0 GB/2.0 GB   58 MB/s      0s[K
+pulling 34bb5ab01051: 100% ▕██████████████████▏  561 B                         [K
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+== sim, llama3.2:3b, seed 11, 150 hands
+Terminated
+
+real	9m21.348s
+user	0m2.883s
+sys	0m0.544s
+== analysis
+# Run analysis
+
+5 sessions, 102 hands, 250 decisions, 26 tool calls, 21 model steps.
+
+| run | env | model | hands | net_bb | bb_per_100 | model_calls | model_changed_action | fallbacks | bluffs | bluffs_won_no_showdown | failed_clicks | model_ms_p50 | model_ms_p90 | tokens_in | tokens_out | stop_reason |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 247-none-20261202-182252 | 247 | none | 21 | -241.0 | -1147.6 | 0 | 0 | 0 | 2 | 0 | 0 |  |  | 0 | 0 | stop-loss: down 222 bb |
+| 247-none-20261202-193007 | 247 | none | 28 | 150.0 | 535.7 | 0 | 0 | 0 | 2 | 0 | 1 |  |  | 0 | 0 |  |
+| 247-ollama-20261202-185707 | 247 | qwen2.5:3b | 40 | 64.0 | 160.0 | 3 | 0 | 0 | 0 | 0 | 18 | 131589 | 135727 | 10237 | 331 | hand limit 40 reached |
+| sim-ollama-20261202-193003 | sim | qwen2.5:3b | 7 | -80.3 | -1147.1 | 3 | 3 | 0 | 3 | 0 | 0 | 131124 | 167641 | 14667 | 405 | stop-loss: down 80 bb |
+| sim-ollama-20261202-194016 | sim | llama3.2:3b | 6 | -1.5 | -25.0 | 1 | 0 | 1 | 0 | 0 | 0 | 275832 | 275832 | 1645 | 30 |  |
+
+wrote /home/user/tablesense-poker-results/results/pass2/analysis/ (sessions, hands, decisions, tool_calls, llm_steps CSVs, report.md, 4 charts)
+== Wed Dec  2 07:49:44 PM UTC 2026 done

@@ -1,5 +1,6 @@
 __pycache__/
-.pytest_cache/
-*.sqlite
-.venv/
 *.pyc
+.venv/
+results/agent_memory*.sqlite
+results/screens/
+.pytest_cache/

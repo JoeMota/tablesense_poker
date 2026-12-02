@@ -85,8 +85,12 @@ class Site247PokerEnv:
         # A normal desktop Chrome user agent: headless Chromium otherwise announces "HeadlessChrome".
         ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/131.0.0.0 Safari/537.36")
+        rec = os.environ.get("RECORD_VIDEO_DIR")   # screen recording for demos: a .webm per session
+        extra = {"record_video_dir": rec, "record_video_size": {"width": self.viewport[0], "height": self.viewport[1]}} \
+            if rec else {}
         ctx = self._browser.new_context(viewport={"width": self.viewport[0], "height": self.viewport[1]},
-                                        user_agent=ua if self.headless else None, locale="en-US")
+                                        user_agent=ua if self.headless else None, locale="en-US", **extra)
+        self._ctx = ctx
         self.page = ctx.new_page()
         self.page.goto(URL, wait_until="domcontentloaded", timeout=60000)
         self._dismiss_consent()
@@ -120,7 +124,28 @@ class Site247PokerEnv:
         except Exception as e:
             self.log.append(f"debug_dump failed: {e!r}")
 
+    def show_caption(self, line1: str, line2: str, line3: str = "", color: str = "#263238"):
+        """Overlay the agent's current reasoning on the page (for screen recordings)."""
+        if not os.environ.get("RECORD_VIDEO_DIR"):
+            return
+        self.page.evaluate("""([a, b, c, col]) => {
+            let d = document.getElementById('__agentcap');
+            if (!d) { d = document.createElement('div'); d.id = '__agentcap';
+              d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:10px 16px;pointer-events:none;' +
+                'font:600 17px/1.35 Arial,sans-serif;color:#fff;opacity:.94';
+              document.body.appendChild(d); }
+            d.style.background = col;
+            const esc = s => String(s).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+            d.innerHTML = '<div style="font-size:15px;opacity:.85">' + esc(a) + '</div><div style="font-size:20px">' +
+              esc(b) + '</div>' + (c ? '<div style="font-size:15px;font-weight:400">' + esc(c) + '</div>' : '');
+        }""", [line1, line2, line3, color])
+
     def close(self):
+        try:
+            if getattr(self, "_ctx", None):
+                self._ctx.close()   # flushes the screen recording
+        except Exception:
+            pass
         try:
             if self._browser:
                 self._browser.close()

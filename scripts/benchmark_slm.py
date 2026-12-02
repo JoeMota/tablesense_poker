@@ -56,11 +56,49 @@ def collect_spots(n, seed=7, trials=600, warmup=150):
     return spots
 
 
+NOTOOLS_SYSTEM = ("You are a No-Limit Texas Hold'em player. Pick the best action for the spot below. "
+                  "You have no calculators: judge it yourself. Answer with ONLY a JSON object like "
+                  '{"option": "<one of the option names>", "why": "<one short sentence>"}.')
+
+
+def ask_without_tools(llm, f, obs, opts, llm_kind):
+    """Ablation: the same spot, as text, in one model call with no tools and no EV/equity numbers."""
+    import re
+    from langchain_core.messages import HumanMessage, SystemMessage
+    names = list(opts.keys())
+    spot = {"hole_cards": f["hole"], "board": f["board"], "street": f["street"], "position": f.get("position"),
+            "pot": f["pot"], "to_call": f["to_call"], "our_stack": obs["legal"].get("stack"),
+            "big_blind": obs.get("bb", 2),
+            "opponents_in_hand": [{"name": o["name"], "style": o["style"], "vpip": round(o.get("vpip", 0), 2),
+                                   "pfr": round(o.get("pfr", 0), 2), "fold_to_bet": round(o.get("fold_to_bet", 0), 2)}
+                                  for o in f["opponents"]],
+            "options": names}
+    t0 = time.time()
+    if llm_kind == "fake":
+        text = json.dumps({"option": names[0], "why": "scripted"})
+    else:
+        resp = llm.invoke([SystemMessage(content=NOTOOLS_SYSTEM), HumanMessage(content=json.dumps(spot))])
+        text = resp.content if isinstance(resp.content, str) else str(resp.content)
+    ms = int((time.time() - t0) * 1000)
+    sub, ok = {}, False
+    m = re.search(r"\{.*\}", text, re.S)
+    if m:
+        try:
+            j = json.loads(m.group(0))
+            opt = str(j.get("option") or j.get("action") or "")
+            sub = {"action": opt, "why": j.get("why")}
+            ok = bool(opt)
+        except Exception:
+            pass
+    return {"ok": ok, "submitted": sub, "tool_calls": [], "latency_ms": ms, "text": text[:400]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", choices=["ollama", "fake"], default="fake")
     ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--prompt", choices=["v1", "v2"], default="v2")
+    ap.add_argument("--prompt", choices=["v1", "v2", "notools"], default="v2",
+                    help="notools: one plain model call with the spot as text, no tools, no EV numbers (ablation)")
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
@@ -78,8 +116,8 @@ def main():
         d, f = brain.decide(obs)
         ctx.obs, ctx.facts = obs, f
         tools = build_tools(ctx)
-        agent = build_tool_agent(llm, tools["decision"] if a.prompt == "v2" else tools["decision_full"],
-                                 "submit_decision")
+        agent = None if a.prompt == "notools" else build_tool_agent(
+            llm, tools["decision"] if a.prompt == "v2" else tools["decision_full"], "submit_decision")
         ev = option_evs(f, brain)
         opts = ev["options"]
         flat = {k: (v if isinstance(v, (int, float)) else v["ev"]) for k, v in opts.items()}
@@ -92,8 +130,11 @@ def main():
                     "opponents": [{k: o[k] for k in ("name", "style", "hands_seen")} for o in f["opponents"]],
                     "code_choice": {"action": d.action, "to": d.to, "option_key": code_option_key(d, opts)},
                     "triggers": d.flags}
-        r = run_tool_agent(agent, "decision", state_in, "submit_decision",
-                           system_key="decision" if a.prompt == "v2" else "decision_v1")
+        if a.prompt == "notools":
+            r = ask_without_tools(llm, f, obs, opts, a.llm)
+        else:
+            r = run_tool_agent(agent, "decision", state_in, "submit_decision",
+                               system_key="decision" if a.prompt == "v2" else "decision_v1")
         sub = r.get("submitted") or {}
         ns = normalize_submission(sub, legal, opts)
         act = ns["action"]
@@ -122,7 +163,7 @@ def main():
                      "regret_chips": round(flat[ev["best"]] - flat.get(pick, flat[code_key]), 2),
                      "code_regret_chips": round(flat[ev["best"]] - flat.get(code_key, 0), 2),
                      "latency_ms": r["latency_ms"], "tool_calls": [c["name"] for c in r["tool_calls"]],
-                     "why": sub.get("why")})
+                     "why": sub.get("why"), "raw": r.get("text", "")[:300] if a.prompt == "notools" else None})
         print(f"[{i + 1}/{len(spots)}] {f['street']:7s} {f['hand']:4s} code={code_key:14s} model={str(key):14s} "
               f"best={ev['best']:14s} {r['latency_ms']} ms", flush=True)
     n = len(rows)

@@ -69,3 +69,15 @@ def test_plan_accepts_numbers_as_strings():
     clean = {k: type(d[k])(float(v)) for k, v in {"stop_loss_bb": "120", "bluff_budget": "0.5"}.items()}
     p = SessionPlan(**{**d, **clean})
     assert p.stop_loss_bb == 120 and p.bluff_budget == 0.5
+
+
+def test_bluff_veto_blocks_model_bluff_the_bluff_engine_rejected():
+    from pkagent.graph import bluff_veto
+    from pkagent.strategy import Decision
+    code = Decision("call", None, "call: equity 28%", "standard", [], 0.0, "code")
+    rejected = [{"name": "bluff_analysis", "result": '{"recommend": false, "reasons": ["a calling station is in the hand"]}'}]
+    allowed = [{"name": "bluff_analysis", "result": '{"recommend": true, "reasons": ["clearly +EV"]}'}]
+    assert "calling station" in bluff_veto("bluff", code, rejected)
+    assert bluff_veto("bluff", code, allowed) == ""
+    assert bluff_veto("value", code, rejected) == ""
+    assert "did not check" in bluff_veto("bluff", code, [])

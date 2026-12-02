@@ -1,0 +1,23 @@
+{
+ "spots": 25,
+ "code_best": 36,
+ "notools_best": 0,
+ "notools_valid": 100,
+ "tools_raw_best": 36,
+ "tools_raw_valid": 40,
+ "tools_fix_best": 84,
+ "tools_fix_valid": 92,
+ "max_hands": 150,
+ "live_hands": 40,
+ "live_net": "+128 chips (+160 bb/100)",
+ "notools_note": "provisional (15 of 25 spots): raises or shoves all-in on every spot, 11 of 15 all-in",
+ "code_live_hands": 39,
+ "code_live_result": "+257 chips (+128 bb, 39 hands)",
+ "code_live_net": "+257",
+ "code_live_note": "39 hands, code only, same site, after the payout fix",
+ "veto_hands": "pending",
+ "veto_result": "pending",
+ "veto_note": "running",
+ "veto_sentence": "",
+ "veto_result_text": ""
+}

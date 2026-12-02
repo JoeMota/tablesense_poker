@@ -1,0 +1,6 @@
+run,env,llm,model,prompt,bluff_engine,hands,net_chips,net_bb,bb_per_100,decisions,model_calls,model_changed_action,fallbacks,risk_overrides,bluffs,bluffs_won_no_showdown,showdowns,failed_clicks,model_ms_p50,model_ms_p90,code_ms_p50,tokens_in,tokens_out,stop_reason,wall_s
+247-none-20261202-182252,247,none,none,v2,True,21,-482,-241.0,-1147.6,52,0,0,0,0,2,0,0,0,,,81,0,0,stop-loss: down 222 bb,742.7
+247-none-20261202-193007,247,none,none,v2,True,28,300,150.0,535.7,70,0,0,0,0,2,0,20,1,,,81,0,0,,
+247-ollama-20261202-185707,247,ollama,qwen2.5:3b,v2,True,40,128,64.0,160.0,111,3,0,0,0,0,0,35,18,131589,135727,41,10237,331,hand limit 40 reached,1965.1
+sim-ollama-20261202-193003,sim,ollama,qwen2.5:3b,v2,True,7,-1606,-80.3,-1147.1,10,3,3,0,0,3,0,5,0,131124,167641,42,14667,405,stop-loss: down 80 bb,546.2
+sim-ollama-20261202-194016,sim,ollama,llama3.2:3b,v2,True,6,-30,-1.5,-25.0,7,1,0,1,0,0,0,4,0,275832,275832,105,1645,30,,

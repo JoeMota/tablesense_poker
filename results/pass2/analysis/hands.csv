@@ -1,0 +1,103 @@
+run,env,hand_id,hole,board,position,net,net_bb,stack,showdown,bluffed,shown
+247-none-20261202-182252,247,1,6c As,4d 5s 6d 7h 5h,CO,-2,-1.0,998,False,False,{}
+247-none-20261202-182252,247,2,,8s 2h 7s 6h 9s,UTG,0,0.0,998,False,False,{}
+247-none-20261202-182252,247,3,9c 8d,8s Qd 6c Qh 2h,BB,-6,-3.0,992,False,False,{}
+247-none-20261202-182252,247,4,As 2c,Th 8h 4c 2h Ac,SB,-2,-1.0,990,False,False,{}
+247-none-20261202-182252,247,5,,7s 5s Kh 8d 9d,BTN,0,0.0,990,False,False,{}
+247-none-20261202-182252,247,6,5h Ad,8h 2d Ac 4h,CO,-25,-12.5,965,False,False,{}
+247-none-20261202-182252,247,7,,8h Ac 3c 7h 9s,UTG,0,0.0,1002,False,False,{}
+247-none-20261202-182252,247,8,2s 3d,Kh Qc 6h 9d 6s,BB,-2,-1.0,1000,False,False,{}
+247-none-20261202-182252,247,9,,7c 4h 2c 9d 7h,SB,-1,-0.5,999,False,False,{}
+247-none-20261202-182252,247,10,Ts Kc,Ac Js 7d 3c 9h,BTN,-6,-3.0,993,False,False,{}
+247-none-20261202-182252,247,11,,8d 2s Js,CO,0,0.0,993,False,False,{}
+247-none-20261202-182252,247,12,,8h 5s 7c 4h 6c,UTG,0,0.0,993,False,False,{}
+247-none-20261202-182252,247,13,,7h 2d Ks 2h,BB,-2,-1.0,991,False,False,{}
+247-none-20261202-182252,247,14,,9c 5c 5h 8s Qd,SB,-1,-0.5,990,False,False,{}
+247-none-20261202-182252,247,15,,Ad 2h 3c Qd Jd,BTN,0,0.0,990,False,False,{}
+247-none-20261202-182252,247,16,,5c 9h Jh 8c Js,CO,0,0.0,990,False,False,{}
+247-none-20261202-182252,247,17,,8c Td Kh 3h 5h,UTG,0,0.0,990,False,False,{}
+247-none-20261202-182252,247,18,7d 8d,5d 6s Kh Ts 2d,BB,-28,-14.0,962,False,False,{}
+247-none-20261202-182252,247,19,9s Td,Jh 6d 2c Js 8s,SB,-2,-1.0,960,False,False,{}
+247-none-20261202-182252,247,20,,4c Tc Ac Ts Qc,BTN,0,0.0,960,False,False,{}
+247-none-20261202-182252,247,21,Kh Td,9d 2d Jd 4h 4d,CO,-405,-202.5,555,False,True,{}
+247-none-20261202-193007,247,1,,4h 8s 2d,BTN,0,0.0,1000,False,False,{}
+247-none-20261202-193007,247,2,Ah 7s,6c 4c 6d 3h Js,CO,-14,-7.0,986,True,True,"{""You"": ""Ah 7s ()"", ""George"": ""4h 7h ()""}"
+247-none-20261202-193007,247,3,,Th 9h Td 4c 7h,UTG,0,0.0,986,True,False,"{""Deja"": ""Kh Ks ()"", ""John"": ""Jh 6h ()"", ""George"": ""Qc 7d ()""}"
+247-none-20261202-193007,247,4,Qh 4h,7s 5d Ks 8h 4c,BB,-4,-2.0,982,True,False,"{""You"": ""Qh 4h ()"", ""Deja"": ""5c Jd ()"", ""John"": ""Ac Ah ()"", ""Mike"": ""Kd Qc ()""}"
+247-none-20261202-193007,247,5,Jc Qs,Jh 2d 5h Qh Kc,SB,197,98.5,1179,False,False,{}
+247-none-20261202-193007,247,6,,Kc As Qs Kd 4c,BTN,0,0.0,1179,True,False,"{""Deja"": ""9h 8d ()"", ""John"": ""9c Jd ()"", ""Mike"": ""8h Ts ()"", ""George"": ""Ac 6s ()""}"
+247-none-20261202-193007,247,7,,Td 7s 2d Jh Qs,CO,0,0.0,1179,True,False,"{""Deja"": ""9s 5c ()"", ""John"": ""Kd 6c ()"", ""Mike"": ""Qh 3c ()"", ""George"": ""Ad Ah ()""}"
+247-none-20261202-193007,247,8,,Qs 4d 3c 8s 5h,UTG,0,0.0,1179,True,False,"{""Deja"": ""Th 9c ()"", ""Mike"": ""Ts Td ()"", ""George"": ""5c 7d ()""}"
+247-none-20261202-193007,247,9,,Ks 5h 3h Jh 9d,BB,-2,-1.0,1177,False,False,{}
+247-none-20261202-193007,247,10,,8d 7h 6d 2c Ah,SB,-1,-0.5,1176,True,False,"{""Deja"": ""7s Qd ()"", ""John"": ""Th 5d ()""}"
+247-none-20261202-193007,247,11,,Jh Ks Tc Ac 2s,BTN,0,0.0,1176,True,False,"{""John"": ""4c Js ()"", ""George"": ""Jc 9s ()""}"
+247-none-20261202-193007,247,12,,2c 3c Ks Kd 3d,CO,0,0.0,1176,True,False,"{""Deja"": ""4c Ts ()"", ""George"": ""Ac Qs ()""}"
+247-none-20261202-193007,247,13,,2d As 7s Qc 4c,UTG,0,0.0,1176,True,False,"{""Deja"": ""4d 4h ()"", ""John"": ""5c 7c ()"", ""Mike"": ""Js 3c ()""}"
+247-none-20261202-193007,247,14,,9h 9d Qd,BB,-2,-1.0,1174,False,False,{}
+247-none-20261202-193007,247,15,,5c 2d Qs Jh 7d,SB,-12,-6.0,1162,True,False,"{""Deja"": ""3s Jc ()"", ""Mike"": ""Tc Ah ()""}"
+247-none-20261202-193007,247,16,As Ah,Qd 2c Kc Qc 9s,BTN,185,92.5,1347,True,False,"{""You"": ""As Ah ()"", ""Deja"": ""5h 2h ()""}"
+247-none-20261202-193007,247,17,,4c Kc Qh As,CO,-29,-14.5,1318,False,True,{}
+247-none-20261202-193007,247,18,,3d 9d 3s Qs 4d,UTG,0,0.0,1318,True,False,"{""Deja"": ""7s 6d ()"", ""Mike"": ""8d Kh ()"", ""George"": ""2d Qc ()""}"
+247-none-20261202-193007,247,19,Tc 3d,9d 5s 7d 4s Jd,BB,-2,-1.0,1316,True,False,"{""You"": ""Tc 3d ()"", ""Mike"": ""7c Js ()""}"
+247-none-20261202-193007,247,20,,4c Ks 4h Qs,SB,-10,-5.0,1306,False,False,{}
+247-none-20261202-193007,247,21,8c 9s,Ad 9c Tc 4c 7d,BTN,-2,-1.0,1304,True,False,"{""You"": ""8c 9s ()"", ""Deja"": ""Jh 7s ()"", ""John"": ""Js Kc ()"", ""Mike"": ""Qd 9h ()""}"
+247-none-20261202-193007,247,22,,Th Ks 9s 2d 5d,CO,0,0.0,1304,True,False,"{""John"": ""Ad 4d ()"", ""Mike"": ""Jd 9d ()"", ""George"": ""Ts As ()""}"
+247-none-20261202-193007,247,23,,6c 2s Jd Jc 9c,UTG,0,0.0,1304,True,False,"{""John"": ""8s 8d ()"", ""Mike"": ""5c 4c ()""}"
+247-none-20261202-193007,247,24,4c Tc,2s Jc 6c Qs 6s,BB,-2,-1.0,1302,True,False,"{""You"": ""4c Tc ()"", ""Deja"": ""Jh Ad ()"", ""John"": ""7d 7h ()"", ""George"": ""5s Qh ()""}"
+247-none-20261202-193007,247,25,Kc 8s,Td Jc 7c 3c 4h,SB,-2,-1.0,1300,True,False,"{""You"": ""Kc 8s ()"", ""John"": ""2d Kd ()"", ""Mike"": ""3s Ks ()"", ""George"": ""4c Js ()""}"
+247-none-20261202-193007,247,26,,As 3s 8d 7h 2s,BTN,0,0.0,1300,True,False,"{""Deja"": ""Ah Ac ()"", ""John"": ""Jh 2d ()""}"
+247-none-20261202-193007,247,27,,3h As Qc Kd,CO,0,0.0,1300,False,False,{}
+247-none-20261202-193007,247,28,,9h Jh Th 3c 4h,UTG,0,0.0,1300,False,False,{}
+247-ollama-20261202-185707,247,1,Ts Tc,Kc Jh 4c Qc 3s,BB,-12,-6.0,988,True,False,"{""You"": ""Ts Tc ()"", ""John"": ""8c 2c ()"", ""Mike"": ""As 8s ()"", ""George"": ""2h 6h ()""}"
+247-ollama-20261202-185707,247,2,Ad Ks,5c 8d 2d 9s 8c,SB,-16,-8.0,972,True,False,"{""You"": ""Ad Ks ()"", ""John"": ""4c Th ()"", ""George"": ""8h Js ()""}"
+247-ollama-20261202-185707,247,3,,Ah 2h 6h 3s 7c,BTN,0,0.0,972,True,False,"{""Deja"": ""Qd 6s ()"", ""Mike"": ""Jc 9s ()"", ""George"": ""Jh 9d ()""}"
+247-ollama-20261202-185707,247,4,,5c Js 7c 6d 8c,CO,-2,-1.0,970,True,False,"{""Deja"": ""Jd 7d ()"", ""George"": ""Jh 3s ()""}"
+247-ollama-20261202-185707,247,5,,9c Ad Td 4d 3d,UTG,0,0.0,970,True,False,"{""Deja"": ""Qd 3h ()"", ""John"": ""8d Kh ()"", ""George"": ""4h 2h ()""}"
+247-ollama-20261202-185707,247,6,Kc Ah,9c Ts 2s 5c 8s,BB,-10,-5.0,960,True,False,"{""You"": ""Kc Ah ()"", ""Deja"": ""8h As ()"", ""John"": ""Jc Kd ()""}"
+247-ollama-20261202-185707,247,7,,As 9c 2c Qd Qh,SB,-1,-0.5,959,True,False,"{""Deja"": ""Jd 8d ()"", ""John"": ""Ad 3s ()"", ""Mike"": ""4d Kc ()"", ""George"": ""Th 3h ()""}"
+247-ollama-20261202-185707,247,8,,Th 4h Kc Kd 5h,BTN,-2,-1.0,957,True,False,"{""John"": ""Js Tc ()"", ""George"": ""Qs Qc ()""}"
+247-ollama-20261202-185707,247,9,,Qs Ks 3h 5h 9s,CO,0,0.0,957,True,False,"{""Deja"": ""2h Js ()"", ""John"": ""Qh 2s ()"", ""George"": ""9d 9c ()""}"
+247-ollama-20261202-185707,247,10,,6s Ad 5d 8s Kd,UTG,0,0.0,957,True,False,"{""Deja"": ""7s 9h ()"", ""John"": ""Ac 9s ()"", ""George"": ""Jh 2h ()""}"
+247-ollama-20261202-185707,247,11,8d Ac,Js Jd 4d Qs 9h,BB,-2,-1.0,955,True,False,"{""You"": ""8d Ac ()"", ""John"": ""3c 7c ()"", ""Mike"": ""Qh As ()"", ""George"": ""Kc 2s ()""}"
+247-ollama-20261202-185707,247,12,,Kd 9h Jd Qc As,SB,-1,-0.5,954,True,False,"{""John"": ""8d Js ()"", ""George"": ""Tc Kc ()""}"
+247-ollama-20261202-185707,247,13,9s Ah,7s 5c Ad 8s 3h,BTN,64,32.0,1018,True,False,"{""You"": ""9s Ah ()"", ""Deja"": ""6s 6h ()"", ""Mike"": ""Qh 3s ()""}"
+247-ollama-20261202-185707,247,14,,8h 5d 6s 2s 5h,CO,-4,-2.0,1014,True,False,"{""Deja"": ""Qh 4d ()"", ""Mike"": ""Jh 6c ()""}"
+247-ollama-20261202-185707,247,15,Qh Jh,8d As Ac 7c 6s,UTG,-6,-3.0,1008,True,False,"{""You"": ""Qh Jh ()"", ""Deja"": ""6d Ts ()"", ""John"": ""Kh 3d ()"", ""Mike"": ""5s 9h ()""}"
+247-ollama-20261202-185707,247,16,Ad 6d,3h Ac 2d 6c,BB,7,3.5,1015,False,False,{}
+247-ollama-20261202-185707,247,17,,Qc 8d Jh 7c 3d,SB,-1,-0.5,1014,True,False,"{""Deja"": ""Qd Jd ()"", ""John"": ""6c 7d ()"", ""Mike"": ""Th 9s ()"", ""George"": ""Kd 8s ()""}"
+247-ollama-20261202-185707,247,18,,Kh 9s Ts 2h 9h,BTN,0,0.0,1014,True,False,"{""John"": ""As 8c ()"", ""Mike"": ""Js 3s ()""}"
+247-ollama-20261202-185707,247,19,,3s 7d 4s As Js,CO,0,0.0,1014,True,False,"{""Mike"": ""9c 5c ()"", ""George"": ""6h 6c ()""}"
+247-ollama-20261202-185707,247,20,,Qd Th 7d 4s,UTG,0,0.0,1014,False,False,{}
+247-ollama-20261202-185707,247,21,,5s 2d Qd 3h Ah,BB,-2,-1.0,1012,True,False,"{""John"": ""4c Qh ()"", ""George"": ""Td 9d ()""}"
+247-ollama-20261202-185707,247,22,,2s 8s Ah Qh Kd,SB,-1,-0.5,1011,True,False,"{""Deja"": ""Tc 6s ()"", ""John"": ""Td 4s ()"", ""Mike"": ""9s 7d ()""}"
+247-ollama-20261202-185707,247,23,,9s Jc 8s 2h 3c,BTN,0,0.0,1011,True,False,"{""John"": ""6s Jh ()"", ""George"": ""6c 7d ()""}"
+247-ollama-20261202-185707,247,24,,7c 6c 6h 6s 3d,CO,0,0.0,1011,True,False,"{""Deja"": ""Ac Jh ()"", ""John"": ""5c Ks ()"", ""Mike"": ""Kc 4d ()"", ""George"": ""5h Qd ()""}"
+247-ollama-20261202-185707,247,25,,,UTG,0,0.0,1011,False,False,{}
+247-ollama-20261202-185707,247,26,,Jc Jh 2d,BB,-2,-1.0,1009,False,False,{}
+247-ollama-20261202-185707,247,27,,Ac 4d Ks 7h 5c,SB,-1,-0.5,1008,True,False,"{""Mike"": ""6h Kd ()"", ""George"": ""8s 6s ()""}"
+247-ollama-20261202-185707,247,28,,,BTN,0,0.0,1008,False,False,{}
+247-ollama-20261202-185707,247,29,,5d 6h 7h 7s Ks,CO,0,0.0,1008,True,False,"{""Deja"": ""5h Ah ()"", ""Mike"": ""Tc 4h ()"", ""George"": ""7d Ad ()""}"
+247-ollama-20261202-185707,247,30,,8s 9s 6c 4h Kh,UTG,0,0.0,1008,True,False,"{""Deja"": ""Qc Jd ()"", ""Mike"": ""4c 2c ()"", ""George"": ""3h Qs ()""}"
+247-ollama-20261202-185707,247,31,Qd 3d,Tc 9s Jh 5s 6d,BB,-4,-2.0,1004,True,False,"{""You"": ""Qd 3d ()"", ""Deja"": ""3c 7c ()"", ""John"": ""Js 3s ()""}"
+247-ollama-20261202-185707,247,32,As Kh,8h 2h 6h 2c 7s,SB,-18,-9.0,986,True,False,"{""You"": ""As Kh ()"", ""John"": ""Qs Qc ()"", ""Mike"": ""8d 5h ()"", ""George"": ""Ts 4c ()""}"
+247-ollama-20261202-185707,247,33,Qd Ts,Jh 9d Js Kc 8d,BTN,171,85.5,1157,True,False,"{""You"": ""Qd Ts ()"", ""Mike"": ""As 9h ()""}"
+247-ollama-20261202-185707,247,34,Tc 8c,7c 2c As 2d Ts,CO,-2,-1.0,1155,True,False,"{""You"": ""Tc 8c ()"", ""Deja"": ""Th Qs ()"", ""John"": ""Ks Ac ()"", ""Mike"": ""4c Td ()"", ""George"": ""Jh Kc ()""}"
+247-ollama-20261202-185707,247,35,,Ah Th 5d 9h 8c,UTG,0,0.0,1155,True,False,"{""Deja"": ""5h Ts ()"", ""Mike"": ""3d 7d ()"", ""George"": ""9d 7h ()""}"
+247-ollama-20261202-185707,247,36,3d 2c,Jc 2h 7h Ac Th,BB,-2,-1.0,1153,True,False,"{""You"": ""3d 2c ()"", ""John"": ""Ks 6s ()"", ""Mike"": ""Js 5d ()"", ""George"": ""9h 5c ()""}"
+247-ollama-20261202-185707,247,37,,8d 2d Kc 8h 4h,SB,-1,-0.5,1152,True,False,"{""Deja"": ""Ts 2s ()"", ""John"": ""6s 6c ()"", ""Mike"": ""8s 8c ()"", ""George"": ""3c Qc ()""}"
+247-ollama-20261202-185707,247,38,,Kd Th Qh Qd Ad,BTN,-2,-1.0,1150,True,False,"{""Deja"": ""Jc 8d ()"", ""Mike"": ""5h Jd ()"", ""George"": ""2c Js ()""}"
+247-ollama-20261202-185707,247,39,,Kh Jh 8c Ks 3h,CO,0,0.0,1150,True,False,"{""Deja"": ""Ad Ah ()"", ""Mike"": ""Jd Td ()""}"
+247-ollama-20261202-185707,247,40,9c 9h,4s Qs 4h 2c Kh,UTG,-22,-11.0,1128,True,False,"{""You"": ""9c 9h ()"", ""Deja"": ""7c 4c ()"", ""John"": ""9s Ac ()"", ""Mike"": ""3s 3d ()""}"
+sim-ollama-20261202-193003,sim,1,6d 3s,5h 8s 7h 7d Kh,BTN,0,0.0,2000,True,False,"{""Max"": ""Jd 9c (Pair)"", ""Carl"": ""As 4d (Pair)""}"
+sim-ollama-20261202-193003,sim,2,3c Ks,,CO,0,0.0,2000,False,False,{}
+sim-ollama-20261202-193003,sim,3,9h Qs,Ah Jc 7h 2d 4h,UTG,0,0.0,2000,True,False,"{""Max"": ""9c 7c (Pair)"", ""Tina"": ""Kc 6s (High Card)""}"
+sim-ollama-20261202-193003,sim,4,Ks 6d,,BB,-120,-6.0,1880,False,True,{}
+sim-ollama-20261202-193003,sim,5,8h 3c,5s 6s 8c Kc Kd,SB,-10,-0.5,1870,True,False,"{""Max"": ""5h Ah (Two Pair)"", ""Carl"": ""Tc Jd (Pair)""}"
+sim-ollama-20261202-193003,sim,6,Th 6d,Kh 4d Ts 4c 4s,BTN,0,0.0,1870,True,False,"{""Max"": ""3d 5s (Trips)"", ""Carl"": ""Ac 9c (Trips)""}"
+sim-ollama-20261202-193003,sim,7,Kc Js,2s 4h 8h 2h 7c,CO,-1476,-73.8,394,True,True,"{""Hero"": ""Kc Js (Pair)"", ""Max"": ""4c Ac (Two Pair)"", ""Carl"": ""9s Ks (Pair)""}"
+sim-ollama-20261202-194016,sim,1,6d 3s,5h 8s 7h 7d Kh,BTN,0,0.0,2000,True,False,"{""Max"": ""Jd 9c (Pair)"", ""Carl"": ""As 4d (Pair)""}"
+sim-ollama-20261202-194016,sim,2,3c Ks,,CO,0,0.0,2000,False,False,{}
+sim-ollama-20261202-194016,sim,3,9h Qs,Ah Jc 7h 2d 4h,UTG,0,0.0,2000,True,False,"{""Max"": ""9c 7c (Pair)"", ""Tina"": ""Kc 6s (High Card)""}"
+sim-ollama-20261202-194016,sim,4,Ks 6d,,BB,-20,-1.0,1980,False,False,{}
+sim-ollama-20261202-194016,sim,5,8h 3c,5s 6s 8c Kc Kd,SB,-10,-0.5,1970,True,False,"{""Max"": ""5h Ah (Two Pair)"", ""Carl"": ""Tc Jd (Pair)""}"
+sim-ollama-20261202-194016,sim,6,Th 6d,Kh 4d Ts 4c 4s,BTN,0,0.0,1970,True,False,"{""Max"": ""3d 5s (Trips)"", ""Carl"": ""Ac 9c (Trips)""}"

@@ -41,6 +41,34 @@ class AgentState(TypedDict, total=False):
     waits: int
 
 
+
+
+def bluff_veto(kind, code_decision, tool_calls):
+    """Return a reason to veto a model bluff, or "" to allow it.
+
+    The model may turn a fold/check/call into a bet or raise with weak equity only when the bluff engine
+    (bluff_analysis) recommended a bluff in this spot."""
+    if kind not in ("bluff", "semi-bluff") or code_decision.action in ("bet", "raise"):
+        return ""
+    for c in tool_calls:
+        if c.get("name") == "bluff_analysis":
+            res = str(c.get("result", ""))
+            if '"recommend": true' in res:
+                return ""
+            m = res.split('"reasons": [', 1)
+            why = m[1].split('"')[1] if len(m) > 1 and '"' in m[1] else "not recommended"
+            return f"bluff_analysis rejects a bluff here ({why})"
+    return "the model did not check bluff_analysis before bluffing"
+
+def _caption(env, line1, line2, line3="", color="#263238"):
+    """On-screen caption for screen recordings (only environments that support it)."""
+    fn = getattr(env, "show_caption", None)
+    if fn:
+        try:
+            fn(line1, line2, line3, color)
+        except Exception:
+            pass
+
 def code_option_key(d: Decision, options: Dict) -> str:
     if d.action in ("fold", "check", "call"):
         return d.action
@@ -173,6 +201,9 @@ def build_agent_graph(ctx: AgentContext, llm=None, plan_with_llm: bool = True, p
                         "min_to": legal.get("min_to"), "max_to": legal.get("max_to"),
                         "code_choice": {"action": d.action, "to": d.to, "option_key": code_option_key(d, opts),
                                         "reason": d.reason}, "triggers": triggers}
+            _caption(env, f"Hand {obs['hand_id']} {obs['street']}: {' '.join(f['hole'])} on {' '.join(f['board']) or '-'}",
+                     f"Close call flagged ({'; '.join(d.flags)[:90]}). Code would {d.action}{' to ' + str(d.to) if d.to else ''}.",
+                     "Asking Qwen 2.5 3B with tools (compare_options, bluff_analysis, opponent_profile) ...", "#b26a00")
             r = run_tool_agent(agents["decision"], "decision", state_in, "submit_decision",
                                system_key="decision" if prompt == "v2" else "decision_v1")
             sub = r.get("submitted") or {}
@@ -193,7 +224,16 @@ def build_agent_graph(ctx: AgentContext, llm=None, plan_with_llm: bool = True, p
                 kind = d.kind if act == d.action else ("bluff" if act in ("bet", "raise") and f["equity"] < 0.45
                                                        else "value" if act in ("bet", "raise") else "standard")
                 final = Decision(act, amt, sub.get("why", ""), kind, d.flags, d.ev, "slm")
-                if act != d.action:
+                veto = bluff_veto(kind, d, r.get("tool_calls") or [])
+                if veto:
+                    # Seen in the second Cloud Shell run: once its answers were accepted, Qwen took the highest
+                    # compare_options EV every time, including bluff raises the bluff engine had rejected
+                    # (3 of 3 overrides, all lost). A small model may not turn a passive move into a bluff
+                    # unless bluff_analysis agrees.
+                    final = Decision(d.action, d.to, d.reason + f" [model's {act} vetoed: {veto}]", d.kind, d.flags,
+                                     d.ev, "slm-vetoed")
+                    brain.stats["slm_vetoes"] = brain.stats.get("slm_vetoes", 0) + 1
+                elif act != d.action:
                     brain.stats["slm_overrides"] += 1
             else:
                 final = Decision(d.action, d.to, d.reason, d.kind, d.flags, d.ev, "slm-fallback")
@@ -215,6 +255,15 @@ def build_agent_graph(ctx: AgentContext, llm=None, plan_with_llm: bool = True, p
         bluffed = state.get("hand_bluffed", False) or final.kind in ("bluff", "semi-bluff", "preflop-bluff")
         mem.log_decision(obs["hand_id"], obs["street"], f["hole"], f["board"], final.action, final.to, final.kind,
                          final.source, f["equity"], f["pot_odds"]["required_equity"], final.reason, final.flags)
+        _src = {"code": "code fast path", "slm": "SMALL MODEL decided", "slm-fallback": "model answer invalid -> code", "slm-vetoed": "model bluff VETOED -> code"}.get(
+            final.source.split("+")[0], final.source)
+        _tools = ""
+        if detail.get("tool_calls"):
+            _tools = " | tools: " + " > ".join(c["name"] for c in detail["tool_calls"]) + f" ({detail.get('latency_ms', 0) / 1000:.0f} s)"
+        _caption(env, f"Hand {obs['hand_id']} {obs['street']}: {' '.join(f['hole'])} on {' '.join(f['board']) or '-'}"
+                 f" | equity {f['equity']:.0%} vs needed {f['pot_odds']['required_equity']:.0%}",
+                 f"{final.action.upper()}{' to ' + str(final.to) if final.to else ''} [{final.kind}] - {_src}{_tools}",
+                 (final.reason or "")[:170], "#1b5e20" if final.source.startswith("slm") else "#263238")
         t_act = time.time()
         ok = env.act(final.action, final.to)
         act_ms = round((time.time() - t_act) * 1000)

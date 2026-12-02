@@ -48,7 +48,11 @@ class WebTableEnv:
             if not exe:
                 raise
             self._browser = self._pw.chromium.launch(executable_path=exe, **kw)
-        ctx = self._browser.new_context(viewport={"width": self.viewport[0], "height": self.viewport[1]})
+        rec = os.environ.get("RECORD_VIDEO_DIR")
+        extra = {"record_video_dir": rec, "record_video_size": {"width": self.viewport[0], "height": self.viewport[1]}} \
+            if rec else {}
+        ctx = self._browser.new_context(viewport={"width": self.viewport[0], "height": self.viewport[1]}, **extra)
+        self._ctx = ctx
         self.page = ctx.new_page()
         self.page.goto(self.url, wait_until="domcontentloaded", timeout=30000)
         try:
@@ -61,7 +65,16 @@ class WebTableEnv:
             time.sleep(0.25)
         return self
 
+    def show_caption(self, line1, line2, line3="", color="#263238"):
+        from .env247poker import Site247PokerEnv as Env247Poker
+        Env247Poker.show_caption(self, line1, line2, line3, color)
+
     def close(self):
+        try:
+            if getattr(self, "_ctx", None):
+                self._ctx.close()
+        except Exception:
+            pass
         try:
             if self._browser:
                 self._browser.close()

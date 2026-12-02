@@ -1,0 +1,7 @@
+[1/25] flop    52o  code=bet_0.5pot     model=bet_all-in     best=bet_0.5pot     39588 ms
+[2/25] preflop 76s  code=call           model=raise_all-in   best=raise_0.5pot   59504 ms
+[3/25] preflop QJo  code=fold           model=raise_all-in   best=raise_0.5pot   44331 ms
+[4/25] preflop Q8s  code=fold           model=raise_all-in   best=raise_0.5pot   34710 ms
+[5/25] turn    ATs  code=fold           model=raise_1.0pot   best=raise_0.5pot   97607 ms
+[6/25] flop    K8o  code=fold           model=raise_1.0pot   best=fold           212411 ms
+[7/25] preflop 84s  code=fold           model=raise_all-in   best=raise_0.5pot   154166 ms

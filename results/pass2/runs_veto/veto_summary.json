@@ -1,0 +1,5 @@
+{"run": "sim-ollama-20261202-201957 (simulated table, seed 11, Qwen 2.5 3B + bluff veto, Cloud Shell)",
+ "hands_so_far": 38, "net_chips": 687, "model_calls": 5,
+ "vetoed": [{"hand": 7, "hole": ["Kc","Js"], "model": "raise_0.5pot to 375", "played": "call", "reason": "a calling station is in the hand: value-bet, don't bluff"},
+            {"hand": 26, "hole": ["8s","7s"], "model": "raise_0.5pot to 305", "played": "call", "reason": "Max re-raises a lot (aggression factor >= 3): no raise-bluffs"}],
+ "note": "Snapshot taken while the run was still going; the full JSONL stays in Cloud Shell results/pass2/runs_veto/."}

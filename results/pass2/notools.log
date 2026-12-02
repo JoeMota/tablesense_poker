@@ -5,3 +5,34 @@
 [5/25] turn    ATs  code=fold           model=raise_1.0pot   best=raise_0.5pot   97607 ms
 [6/25] flop    K8o  code=fold           model=raise_1.0pot   best=fold           212411 ms
 [7/25] preflop 84s  code=fold           model=raise_all-in   best=raise_0.5pot   154166 ms
+[8/25] turn    JJ   code=fold           model=raise_1.0pot   best=raise_0.5pot   137452 ms
+[9/25] preflop Q2s  code=call           model=raise_all-in   best=raise_0.5pot   146108 ms
+[10/25] flop    AJo  code=check          model=bet_all-in     best=check          36220 ms
+[11/25] turn    AJo  code=check          model=bet_all-in     best=check          59170 ms
+[12/25] preflop 44   code=call           model=raise_all-in   best=fold           128119 ms
+[13/25] preflop AKo  code=call           model=raise_all-in   best=call           77401 ms
+[14/25] preflop A2s  code=raise_1.0pot   model=raise_all-in   best=raise_0.5pot   110825 ms
+[15/25] preflop A2s  code=fold           model=raise_all-in   best=raise_0.5pot   99441 ms
+[16/25] preflop 97o  code=fold           model=raise_all-in   best=raise_0.5pot   115941 ms
+[17/25] preflop K4o  code=call           model=raise_all-in   best=raise_0.5pot   34801 ms
+[18/25] flop    J6o  code=check          model=bet_all-in     best=bet_0.5pot     35288 ms
+[19/25] preflop ATo  code=fold           model=raise_all-in   best=fold           94579 ms
+[20/25] preflop T9o  code=fold           model=raise_all-in   best=raise_0.5pot   88203 ms
+[21/25] preflop QQ   code=raise_all-in   model=raise_all-in   best=raise_all-in   88539 ms
+[22/25] preflop ATs  code=call           model=raise_all-in   best=raise_0.5pot   220490 ms
+[23/25] preflop JTo  code=call           model=raise_all-in   best=raise_0.5pot   51520 ms
+[24/25] river   JTo  code=bet_all-in     model=bet_all-in     best=bet_all-in     101805 ms
+[25/25] turn    K8o  code=call           model=raise_1.0pot   best=call           114057 ms
+{
+  "llm": "ollama",
+  "model": "qwen2.5:3b",
+  "prompt": "notools",
+  "spots": 25,
+  "valid_pct": 100.0,
+  "followed_procedure_pct": 0.0,
+  "picks_best_ev_pct": 8.0,
+  "code_picks_best_ev_pct": 36.0,
+  "avg_regret_chips": 1464.05,
+  "code_avg_regret_chips": 51.79,
+  "median_latency_ms": 94579
+}

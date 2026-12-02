@@ -1,0 +1,551 @@
+{
+  "summary": {
+    "llm": "ollama",
+    "model": "qwen2.5:3b",
+    "prompt": "notools",
+    "spots": 25,
+    "valid_pct": 100.0,
+    "followed_procedure_pct": 0.0,
+    "picks_best_ev_pct": 8.0,
+    "code_picks_best_ev_pct": 36.0,
+    "avg_regret_chips": 1464.05,
+    "code_avg_regret_chips": 51.79,
+    "median_latency_ms": 94579
+  },
+  "rows": [
+    {
+      "spot": 0,
+      "street": "flop",
+      "hand": "52o",
+      "board": [
+        "5h",
+        "As",
+        "Ks"
+      ],
+      "flags": [
+        "bluff spot: bluff recommended"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "bet_all-in",
+      "best": "bet_0.5pot",
+      "code": "bet_0.5pot",
+      "regret_chips": 1466.64,
+      "code_regret_chips": 0.0,
+      "latency_ms": 39588,
+      "tool_calls": [],
+      "why": "The board contains a high pair (5 and K) and a suited ace (As), which makes a potential flush or straight draw. Given Tina's tight-aggressive style, she is likely to fold if faced with a strong all-in bet, maximizing the potential for a big win.",
+      "raw": "{\"option\": \"bet_all-in\", \"why\": \"The board contains a high pair (5 and K) and a suited ace (As), which makes a potential flush or straight draw. Given Tina's tight-aggressive style, she is likely to fold if faced with a strong all-in bet, maximizing the potential for a big win.\"}"
+    },
+    {
+      "spot": 1,
+      "street": "preflop",
+      "hand": "76s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 22% vs price 21%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 3538.0,
+      "code_regret_chips": 10.88,
+      "latency_ms": 59504,
+      "tool_calls": [],
+      "why": "My hole cards are 6s and 7s, which are decent suited cards. I am in the big blind and can afford to go all-in with a stack of 8176. Given Max's maniac style, he might be prone to chasing draws, making a strong raise a good strategy to put pressure on him and potentially win the pot.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards are 6s and 7s, which are decent suited cards. I am in the big blind and can afford to go all-in with a stack of 8176. Given Max's maniac style, he might be prone to chasing draws, making a strong raise a good strategy to put pressure on him and potent"
+    },
+    {
+      "spot": 2,
+      "street": "preflop",
+      "hand": "QJo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 2117.49,
+      "code_regret_chips": 86.4,
+      "latency_ms": 44331,
+      "tool_calls": [],
+      "why": "My hole cards are Jack of Hearts and Queen of Spades, which are strong suited cards. I choose to go all-in as Max, the maniac, is likely to raise or call any raise, making it a good strategy to put him in a difficult position with a strong hand.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards are Jack of Hearts and Queen of Spades, which are strong suited cards. I choose to go all-in as Max, the maniac, is likely to raise or call any raise, making it a good strategy to put him in a difficult position with a strong hand.\"}"
+    },
+    {
+      "spot": 3,
+      "street": "preflop",
+      "hand": "Q8s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 28% vs price 30%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 1438.09,
+      "code_regret_chips": 124.94,
+      "latency_ms": 34710,
+      "tool_calls": [],
+      "why": "The CO position with a strong hand like Qd 8d allows for a strong raise to maximize value and minimize the chances of being 3-bet.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"The CO position with a strong hand like Qd 8d allows for a strong raise to maximize value and minimize the chances of being 3-bet.\"}"
+    },
+    {
+      "spot": 4,
+      "street": "turn",
+      "hand": "ATs",
+      "board": [
+        "6h",
+        "4s",
+        "9c",
+        "Qs"
+      ],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_1.0pot",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 60.31,
+      "code_regret_chips": 234.33,
+      "latency_ms": 97607,
+      "tool_calls": [],
+      "why": "My hole cards are suited Aces and Tens, which are strong starting hands. The board shows a mix of high cards and a pair (Aces and Tens), which can create a full house or a flush. Given Max's maniac style, he might be prone to chasing draws or making mistakes, making a raise to 1.0 pot a strong move to capitalize on the strength of my hand and the board.",
+      "raw": "{\"option\": \"raise_1.0pot\", \"why\": \"My hole cards are suited Aces and Tens, which are strong starting hands. The board shows a mix of high cards and a pair (Aces and Tens), which can create a full house or a flush. Given Max's maniac style, he might be prone to chasing draws or making mistakes, makin"
+    },
+    {
+      "spot": 5,
+      "street": "flop",
+      "hand": "K8o",
+      "board": [
+        "4s",
+        "6c",
+        "6s"
+      ],
+      "flags": [
+        "close call: realised equity 23% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_1.0pot",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 173.7,
+      "code_regret_chips": 0.0,
+      "latency_ms": 212411,
+      "tool_calls": [],
+      "why": "My hole cards are strong, and the board is currently showing a mix of high cards. Given the CO position, I can exploit the opponents' tendencies. Max is a maniac who likely will bet or raise, and Carl is a calling station who might call. Raising to 1.0 pot is a strong move to pressure both opponents and maximize my value.",
+      "raw": "{\"option\": \"raise_1.0pot\", \"why\": \"My hole cards are strong, and the board is currently showing a mix of high cards. Given the CO position, I can exploit the opponents' tendencies. Max is a maniac who likely will bet or raise, and Carl is a calling station who might call. Raising to 1.0 pot is a str"
+    },
+    {
+      "spot": 6,
+      "street": "preflop",
+      "hand": "84s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 31% vs price 33%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 1774.14,
+      "code_regret_chips": 35.96,
+      "latency_ms": 154166,
+      "tool_calls": [],
+      "why": "My hole cards are suited high cards (4H and 8H), which gives me a strong starting hand. Given Tina's tight-aggressive style, I should consider raising all-in to maximize my chances of winning the pot and to pressure her into folding, especially since I have a significant stack.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards are suited high cards (4H and 8H), which gives me a strong starting hand. Given Tina's tight-aggressive style, I should consider raising all-in to maximize my chances of winning the pot and to pressure her into folding, especially since I have a signi"
+    },
+    {
+      "spot": 7,
+      "street": "turn",
+      "hand": "JJ",
+      "board": [
+        "5d",
+        "Ad",
+        "2h",
+        "Kc"
+      ],
+      "flags": [
+        "close call: realised equity 28% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_1.0pot",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 21.98,
+      "code_regret_chips": 75.99,
+      "latency_ms": 137452,
+      "tool_calls": [],
+      "why": "Our hand is a strong pair of Jacks, and the board is showing potential for a full house or better. Given Max's aggressive style, a raise to 1.0 pot would maximize our chances of winning the pot and minimize the risk of being outkicked.",
+      "raw": "{\"option\": \"raise_1.0pot\", \"why\": \"Our hand is a strong pair of Jacks, and the board is showing potential for a full house or better. Given Max's aggressive style, a raise to 1.0 pot would maximize our chances of winning the pot and minimize the risk of being outkicked.\"}"
+    },
+    {
+      "spot": 8,
+      "street": "preflop",
+      "hand": "Q2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 35% vs price 32%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 1489.0,
+      "code_regret_chips": 58.26,
+      "latency_ms": 146108,
+      "tool_calls": [],
+      "why": "My hole cards are quite weak (2h Qh) and I am in the Button position, which often gives me a chance to steal blinds. The opponent's aggressive style (Max) suggests they might be looking to steal pots, making a full commitment a strong move to avoid being caught with a weak hand.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards are quite weak (2h Qh) and I am in the Button position, which often gives me a chance to steal blinds. The opponent's aggressive style (Max) suggests they might be looking to steal pots, making a full commitment a strong move to avoid being caught wit"
+    },
+    {
+      "spot": 9,
+      "street": "flop",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "bet_all-in",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 1303.43,
+      "code_regret_chips": 0.0,
+      "latency_ms": 36220,
+      "tool_calls": [],
+      "why": "The board contains a Queen and a Jack, which can help complete a straight. My Ace and Jack combination can potentially make a straight or a full house, making a strong continuation bet.",
+      "raw": "{\"option\": \"bet_all-in\", \"why\": \"The board contains a Queen and a Jack, which can help complete a straight. My Ace and Jack combination can potentially make a straight or a full house, making a strong continuation bet.\"}"
+    },
+    {
+      "spot": 10,
+      "street": "turn",
+      "hand": "AJo",
+      "board": [
+        "4s",
+        "Qh",
+        "5h",
+        "2c"
+      ],
+      "flags": [
+        "bluff spot: bluff vs check is marginal"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "bet_all-in",
+      "best": "check",
+      "code": "check",
+      "regret_chips": 1070.22,
+      "code_regret_chips": 0.0,
+      "latency_ms": 59170,
+      "tool_calls": [],
+      "why": "The turn board has a 2c which can be a very strong kicker for the Ac. With a Jd, the chances of making a straight or a flush are very high, making a all-in play a strong move.",
+      "raw": "{\"option\": \"bet_all-in\", \"why\": \"The turn board has a 2c which can be a very strong kicker for the Ac. With a Jd, the chances of making a straight or a flush are very high, making a all-in play a strong move.\"}"
+    },
+    {
+      "spot": 11,
+      "street": "preflop",
+      "hand": "44",
+      "board": [],
+      "flags": [
+        "close call: realised equity 26% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "fold",
+      "code": "call",
+      "regret_chips": 3062.16,
+      "code_regret_chips": 7.84,
+      "latency_ms": 128119,
+      "tool_calls": [],
+      "why": "As the SB, I should consider raising all-in to maximize my value and minimize the chances of being called by the maniac player Max, who has a high VPIP and is likely to bet aggressively.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"As the SB, I should consider raising all-in to maximize my value and minimize the chances of being called by the maniac player Max, who has a high VPIP and is likely to bet aggressively.\"}"
+    },
+    {
+      "spot": 12,
+      "street": "preflop",
+      "hand": "AKo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 27% vs price 25%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 2665.93,
+      "code_regret_chips": 0.0,
+      "latency_ms": 77401,
+      "tool_calls": [],
+      "why": "As the SB with KhAd, raising all-in is the most aggressive move given the pot size and the fact that both Max and Carl are known for their aggressive play styles. The raise all-in forces them to either fold or match the bet, maximizing the potential for a showdown with a strong hand.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"As the SB with KhAd, raising all-in is the most aggressive move given the pot size and the fact that both Max and Carl are known for their aggressive play styles. The raise all-in forces them to either fold or match the bet, maximizing the potential for a showdown "
+    },
+    {
+      "spot": 13,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "bluff spot: light 3-bet"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "raise_1.0pot",
+      "regret_chips": 1150.48,
+      "code_regret_chips": 12.65,
+      "latency_ms": 110825,
+      "tool_calls": [],
+      "why": "My hole cards are a strong starting hand (2s, As) and I am in the big blind position, which gives me a significant advantage. The opponent's style is described as a maniac, suggesting they often raise or go all-in with strong hands. Given the size of the pot and my stack, raising all-in is a strong move to put pressure on Max and potentially win the pot.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards are a strong starting hand (2s, As) and I am in the big blind position, which gives me a significant advantage. The opponent's style is described as a maniac, suggesting they often raise or go all-in with strong hands. Given the size of the pot and my"
+    },
+    {
+      "spot": 14,
+      "street": "preflop",
+      "hand": "A2s",
+      "board": [],
+      "flags": [
+        "close call: realised equity 32% vs price 33%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 1213.41,
+      "code_regret_chips": 415.42,
+      "latency_ms": 99441,
+      "tool_calls": [],
+      "why": "My hole cards (2s, As) are a strong starting hand in No-Limit Texas Hold'em, especially in the big blind position. Given Max's maniac style, raising all-in is a calculated risk that could exploit his tendencies to overplay hands, while also maximizing my potential to win the pot if he folds or goes all-in himself.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards (2s, As) are a strong starting hand in No-Limit Texas Hold'em, especially in the big blind position. Given Max's maniac style, raising all-in is a calculated risk that could exploit his tendencies to overplay hands, while also maximizing my potential "
+    },
+    {
+      "spot": 15,
+      "street": "preflop",
+      "hand": "97o",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 2166.49,
+      "code_regret_chips": 44.92,
+      "latency_ms": 115941,
+      "tool_calls": [],
+      "why": "Max's high VPIP suggests he's likely to bet aggressively, making a full all-in raise a strong move to show strength and pressure him.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"Max's high VPIP suggests he's likely to bet aggressively, making a full all-in raise a strong move to show strength and pressure him.\"}"
+    },
+    {
+      "spot": 16,
+      "street": "preflop",
+      "hand": "K4o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 1665.08,
+      "code_regret_chips": 28.8,
+      "latency_ms": 34801,
+      "tool_calls": [],
+      "why": "Max's high VPIP suggests he's likely to bet aggressively, making a full pot raise a strong move to steal the blinds.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"Max's high VPIP suggests he's likely to bet aggressively, making a full pot raise a strong move to steal the blinds.\"}"
+    },
+    {
+      "spot": 17,
+      "street": "flop",
+      "hand": "J6o",
+      "board": [
+        "3s",
+        "5d",
+        "Ks"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "bet_all-in",
+      "best": "bet_0.5pot",
+      "code": "check",
+      "regret_chips": 3131.55,
+      "code_regret_chips": 2.41,
+      "latency_ms": 35288,
+      "tool_calls": [],
+      "why": "The board contains a strong flush draw (Ks) and a potential straight draw (3s, 5d), making the pot size large enough to warrant all-in play.",
+      "raw": "{\"option\": \"bet_all-in\", \"why\": \"The board contains a strong flush draw (Ks) and a potential straight draw (3s, 5d), making the pot size large enough to warrant all-in play.\"}"
+    },
+    {
+      "spot": 18,
+      "street": "preflop",
+      "hand": "ATo",
+      "board": [],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "fold",
+      "code": "fold",
+      "regret_chips": 4078.97,
+      "code_regret_chips": 0.0,
+      "latency_ms": 94579,
+      "tool_calls": [],
+      "why": "As a CO with suited connectors (Th, As), I should consider raising all-in to maximize my value and exploit the opponents' tendencies. Max is a maniac who likely raises or goes all-in, making a raise all-in a strong move to force him to fold or match, while Carl, being a calling station, is unlikely to call such a large raise.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"As a CO with suited connectors (Th, As), I should consider raising all-in to maximize my value and exploit the opponents' tendencies. Max is a maniac who likely raises or goes all-in, making a raise all-in a strong move to force him to fold or match, while Carl, be"
+    },
+    {
+      "spot": 19,
+      "street": "preflop",
+      "hand": "T9o",
+      "board": [],
+      "flags": [
+        "close call: realised equity 30% vs price 31%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "fold",
+      "regret_chips": 2100.24,
+      "code_regret_chips": 29.11,
+      "latency_ms": 88203,
+      "tool_calls": [],
+      "why": "My hole cards are strong (Td, 9c), and Max's style suggests he may be willing to call or raise, but his fold to bet percentage is very low (40%). Given the pot size and my stack, going all-in is a strong play to maximize my potential winnings.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards are strong (Td, 9c), and Max's style suggests he may be willing to call or raise, but his fold to bet percentage is very low (40%). Given the pot size and my stack, going all-in is a strong play to maximize my potential winnings.\"}"
+    },
+    {
+      "spot": 20,
+      "street": "preflop",
+      "hand": "QQ",
+      "board": [],
+      "flags": [
+        "big pot: risks 99% of stack"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_all-in",
+      "code": "raise_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 88539,
+      "tool_calls": [],
+      "why": "As the CO with a strong hand in preflop, raising all-in is the best strategy to maximize value and prevent Max from stealing the pot with his maniac style play.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"As the CO with a strong hand in preflop, raising all-in is the best strategy to maximize value and prevent Max from stealing the pot with his maniac style play.\"}"
+    },
+    {
+      "spot": 21,
+      "street": "preflop",
+      "hand": "ATs",
+      "board": [],
+      "flags": [
+        "close call: realised equity 33% vs price 32%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 234.36,
+      "code_regret_chips": 125.17,
+      "latency_ms": 220490,
+      "tool_calls": [],
+      "why": "My hole cards (Th, Ah) are suited and strong, especially in a preflop position. Given Tina's tight-aggressive style, I should consider raising all-in to maximize my chances of winning the pot, as she is likely to fold or call with worse hands.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"My hole cards (Th, Ah) are suited and strong, especially in a preflop position. Given Tina's tight-aggressive style, I should consider raising all-in to maximize my chances of winning the pot, as she is likely to fold or call with worse hands.\"}"
+    },
+    {
+      "spot": 22,
+      "street": "preflop",
+      "hand": "JTo",
+      "board": [],
+      "flags": [
+        "close call: realised equity 24% vs price 21%"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_all-in",
+      "best": "raise_0.5pot",
+      "code": "call",
+      "regret_chips": 666.55,
+      "code_regret_chips": 1.61,
+      "latency_ms": 51520,
+      "tool_calls": [],
+      "why": "Js Th is a strong starting hand in preflop. The big blind position allows for a strong raise to show strength and pressure the opponents, especially considering Max's maniacal style and Carl's tendency to call. Folding would be a waste of potential value, and raising with a fraction of the pot would not maximize the value of the hand.",
+      "raw": "{\"option\": \"raise_all-in\", \"why\": \"Js Th is a strong starting hand in preflop. The big blind position allows for a strong raise to show strength and pressure the opponents, especially considering Max's maniacal style and Carl's tendency to call. Folding would be a waste of potential value, and raisi"
+    },
+    {
+      "spot": 23,
+      "street": "river",
+      "hand": "JTo",
+      "board": [
+        "Jh",
+        "4s",
+        "3h",
+        "3c",
+        "2h"
+      ],
+      "flags": [
+        "big pot: risks 74% of stack"
+      ],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "bet_all-in",
+      "best": "bet_all-in",
+      "code": "bet_all-in",
+      "regret_chips": 0.0,
+      "code_regret_chips": 0.0,
+      "latency_ms": 101805,
+      "tool_calls": [],
+      "why": "My hole cards (Jd, Tc) are strong, and the board (Jh, 4s, 3h, 3c, 2h) is dominated by the river Jack-High. I should go all-in to maximize my chances of winning the pot, especially considering my position as the Small Blind and the opponent's tendencies.",
+      "raw": "{\"option\": \"bet_all-in\", \"why\": \"My hole cards (Jd, Tc) are strong, and the board (Jh, 4s, 3h, 3c, 2h) is dominated by the river Jack-High. I should go all-in to maximize my chances of winning the pot, especially considering my position as the Small Blind and the opponent's tendencies.\"}"
+    },
+    {
+      "spot": 24,
+      "street": "turn",
+      "hand": "K8o",
+      "board": [
+        "7h",
+        "4s",
+        "6d",
+        "8h"
+      ],
+      "flags": [],
+      "valid": true,
+      "followed_procedure": false,
+      "picked": "raise_1.0pot",
+      "best": "call",
+      "code": "call",
+      "regret_chips": 12.99,
+      "code_regret_chips": 0.0,
+      "latency_ms": 114057,
+      "tool_calls": [],
+      "why": "The board is dominated by the player with the tight-aggressive style, Tina, who has a 19% VPIP. Her style suggests she is likely to fold to a bet on this turn, making it a good time to raise to see if she will fold or call with a strong hand.",
+      "raw": "{\"option\": \"raise_1.0pot\", \"why\": \"The board is dominated by the player with the tight-aggressive style, Tina, who has a 19% VPIP. Her style suggests she is likely to fold to a bet on this turn, making it a good time to raise to see if she will fold or call with a strong hand.\"}"
+    }
+  ]
+}

@@ -7,8 +7,8 @@
 Superhuman poker bots exist, but they are game-theory solvers such as Libratus and Pluribus. They
 need large compute, they don't run in someone's browser, and they can't explain a decision in plain
 words. Language models can explain things, but on their own they reason poorly about poker. PokerBench
-measured this. Small models are worse still: in our benchmark, Qwen 2.5 3B without tools gave a legal
-answer only 100% of the time and mostly shoved all-in. We asked whether a 3-billion-parameter
+measured this. Small models are worse still: in our benchmark, Qwen 2.5 3B without tools picked the best
+option only 8% of the time and raised or went all-in on 24 of 25 spots. We asked whether a 3-billion-parameter
 model, running offline on a CPU, could make legal, explainable decisions in a real browser game, in real
 time, and whether we could log enough to see when, why and how it bets and bluffs.
 
@@ -70,7 +70,7 @@ time, and whether we could log enough to see when, why and how it bets and bluff
 
 ## Honest limits
 
-* On a CPU each model call takes 20-130 s.
+* On a CPU a model call takes 23 s (8 vCPUs) to several minutes (busy 4-vCPU Cloud Shell).
 * The "best-EV" benchmark measures agreement with our own EV tool, not optimal play.
 * There are too few hands to rank the agents by win rate.
 * The opponents are simple computer players.

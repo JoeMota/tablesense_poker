@@ -32,18 +32,18 @@ const THEME = {
   // ---------------------------------------------------------------- slide 1: title
   pres.addSection({ title: "Title" });
   const s1 = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Title" });
-  s1.addText("TableSense Poker: a small offline model that plays, bluffs and explains every bet at a live poker table",
+  s1.addText("TableSense Poker: a small offline model that plays, bluffs and explains every bet",
     { placeholder: "title", align: "left", fontSize: 28 });
   s1.addText([
     { text: "[Team name]", options: { bold: true, breakLine: true } },
     { text: "[Member full name 1] · [Member full name 2] · [Member full name 3]", options: {} },
-  ], { x: 0.5, y: 2.5, w: 6.4, h: 0.8, fontSize: 15, color: C.background1, isTextBox: true, margin: 0 });
+  ], { x: 0.5, y: 2.25, w: 6.4, h: 0.8, fontSize: 15, color: C.background1, isTextBox: true, margin: 0 });
   s1.addText([
     { text: "The problem: ", options: { bold: true, color: C.accent3 } },
     { text: "strong poker bots are opaque solvers that need big compute, and chat models can't count chips. " +
       "Can a 3-billion-parameter model, running offline on a CPU, make legal, explainable decisions " +
       "in a real browser game in real time?", options: { color: C.background1 } },
-  ], { x: 0.5, y: 3.4, w: 6.4, h: 1.5, fontSize: 14, isTextBox: true, margin: 0, valign: "top" });
+  ], { x: 0.5, y: 3.2, w: 6.4, h: 1.5, fontSize: 14, isTextBox: true, margin: 0, valign: "top" });
   s1.addText("CS 4390 / 5390 Agentic AI · Capstone · December 2, 2026",
     { x: 0.5, y: 5.0, w: 6.4, h: 0.3, fontSize: 11, color: C.accent6, isTextBox: true, margin: 0 });
   // card motif: two playing cards
@@ -57,9 +57,9 @@ const THEME = {
   };
   card(7.35, 1.2, -9, "A", "♣", false);
   card(8.25, 1.35, 8, "T", "♠", false);
-  s1.addShape(pres.shapes.OVAL, { x: 7.55, y: 3.55, w: 1.9, h: 1.0, fill: { color: THEME.colors.accent1 },
+  s1.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.1, y: 3.75, w: 2.6, h: 0.6, rectRadius: 0.3, fill: { color: THEME.colors.accent1 },
     line: { color: THEME.colors.accent3, width: 2 }, objectName: "chip" });
-  s1.addText("Qwen 2.5 3B · CPU · offline", { x: 7.25, y: 3.6, w: 2.5, h: 0.9, align: "center", valign: "middle",
+  s1.addText("Qwen 2.5 3B · CPU · offline", { x: 7.1, y: 3.75, w: 2.6, h: 0.6, align: "center", valign: "middle",
     fontSize: 12, bold: true, color: C.background1, isTextBox: true });
   s1.addNotes(
     "SPEAKER (about 50 s): We built TableSense Poker, an agent that plays No-Limit Hold'em on a public " +
@@ -68,7 +68,7 @@ const THEME = {
     "Every bet and bluff is logged with the tools used, the reason and the outcome.\n\n" +
     "WHY A SMALL MODEL: the agent has to run next to the browser with no API cost and no data leaving the machine " +
     "(offline and private), on ordinary CPU hardware (Google Cloud e2-standard-8 and Cloud Shell, 4 vCPU; no GPU). " +
-    "Tradeoff: weaker reasoning and 20-130 s per model call, which we handle with tools, gating and validation (slide 2).\n\n" +
+    "Tradeoff: weaker reasoning and 23 s to several minutes per model call, which we handle with tools, gating and validation (slide 2).\n\n" +
     "REFERENCES: Brown & Sandholm, Superhuman AI for heads-up no-limit poker: Libratus beats top professionals, Science 2018. " +
     "Brown & Sandholm, Superhuman AI for multiplayer poker (Pluribus), Science 2019. " +
     "Zhuang et al., PokerBench: Training Large Language Models to become Professional Poker Players, AAAI 2025. " +
@@ -80,11 +80,12 @@ const THEME = {
   // ---------------------------------------------------------------- slide 2: objective, example, hardest part
   pres.addSection({ title: "What it does" });
   const s2 = pres.addSlide({ masterName: "LIGHT_CONTENT", sectionTitle: "What it does" });
-  s2.addText("Code plays routine spots; the small model decides close calls with tools", { placeholder: "title", align: "left" });
+  s2.addText("Code plays routine hands; a 3B model decides close calls", { placeholder: "title", align: "left" });
   s2.addText([
     { text: "Objective: ", options: { bold: true, color: C.text2 } },
-    { text: "an offline poker agent that plays a real site and explains each bet, for students and researchers studying agent decisions.",
-      options: {} },
+    { text: "an offline agent that plays a real poker site and explains each bet.  ", options: {} },
+    { text: "User: ", options: { bold: true, color: C.text2 } },
+    { text: "students and researchers who want to inspect how an agent bets and bluffs.", options: {} },
   ], { x: 0.5, y: 0.9, w: 9.0, h: 0.45, fontSize: 13, isTextBox: true, margin: 0, color: C.text1 });
 
   // input -> output flow (4 steps)
@@ -109,13 +110,13 @@ const THEME = {
 
   // chart: best-EV pick by approach
   s2.addChart(pres.charts.BAR, [{ name: "Picks the best-EV option (%)",
-      labels: ["Code alone", "Qwen, no tools", "Qwen + tools", "Qwen + tools + answer fix"],
+      labels: ["Code alone", `Qwen, no tools (${N.notools_valid}% legal)`, `Qwen + tools (${N.tools_raw_valid}% legal)`, `Qwen + tools + fix (${N.tools_fix_valid}% legal)`],
       values: [N.code_best, N.notools_best, N.tools_raw_best, N.tools_fix_best] }],
     { x: 0.4, y: 2.95, w: 4.6, h: 2.35, barDir: "bar", chartColors: [THEME.colors.accent4, THEME.colors.accent2,
       THEME.colors.accent6, THEME.colors.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10,
       dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0\"%\"",
-      showTitle: true, title: `Close-call benchmark, ${N.spots} spots (valid answers: ${N.notools_valid}% / ${N.tools_raw_valid}% / ${N.tools_fix_valid}%)`,
-      titleFontSize: 10, titleFontFace: "+mn-lt", titleColor: THEME.colors.dk1,
+      showTitle: true, title: `Picks the best-EV option, same ${N.spots} close-call spots`,
+      titleFontSize: 11, titleFontFace: "+mn-lt", titleColor: THEME.colors.dk1,
       catAxisLabelFontSize: 10, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: THEME.colors.dk1,
       valAxisHidden: true, valAxisMaxVal: 100, valGridLine: { style: "none" }, catGridLine: { style: "none" },
       showLegend: false, barGapWidthPct: 45, objectName: "benchmark chart" });
@@ -129,9 +130,9 @@ const THEME = {
     { text: "Fix: the tools do the maths, only close calls go to the model (7-11% of decisions), and every answer is checked and mapped to a legal move. If it still fails, the code's move is used, so the agent never clicks an illegal action. Legal answers rose to 92%.",
       options: { fontSize: 11, breakLine: true } },
     { text: "Remaining limitation", options: { bold: true, fontSize: 14, color: C.accent2, breakLine: true } },
-    { text: `On a CPU each model call takes 23-130 s. The model mostly follows the tools. Win rates over ${N.max_hands} hands are too noisy to rank the agents.`,
+    { text: `Calls take 23 s (8 vCPU) to 5-8 min (busy 4 vCPU). Told to trust the bluff tool, Qwen bluffed 3 of 3 times (-1,606 chips), so we added a bluff veto. ${N.max_hands}-hand win rates are too noisy to rank agents.`,
       options: { fontSize: 11 } },
-  ], { x: 5.25, y: 2.95, w: 4.3, h: 2.35, valign: "top", isTextBox: true, margin: 0, color: C.text1, paraSpaceAfter: 2 });
+  ], { x: 5.25, y: 2.95, w: 4.1, h: 2.3, valign: "top", isTextBox: true, margin: 0, color: C.text1, paraSpaceAfter: 2 });
   s2.addNotes(
     "SPEAKER (about 70 s): The objective is an agent that plays a real site offline and can justify every decision. " +
     "Walk the example left to right: this hand is from our logged Qwen run (simulated table, seed 11, hand 145). " +
@@ -154,7 +155,7 @@ const THEME = {
     { text: "Reads a canvas-only game (CreateJS objects) and clicks like a player, including menus, ads and the raise slider", options: { bullet: true, breakLine: true } },
     { text: "LangGraph agent: a fast code path, then a Qwen tool loop on close calls, with checks and a risk override", options: { bullet: true, breakLine: true } },
     { text: "Poker tools: equity, EV of each option, ranges, opponent profiles, and a bluff engine (fold equity, story, balance)", options: { bullet: true, breakLine: true } },
-    { text: "Answer check and repair for small models (40% to 92% legal answers)", options: { bullet: true, breakLine: true } },
+    { text: "Answer check and repair for small models (40% to 92% legal answers), plus a bluff veto", options: { bullet: true, breakLine: true } },
     { text: "Logs every bet and bluff with its tools, reason, target and result, plus the analysis and benchmark scripts", options: { bullet: true } },
   ], { x: 0.65, y: 1.08, w: colW - 0.3, h: 2.85, fontSize: 11, valign: "top", isTextBox: true, margin: 0, color: C.text1, paraSpaceAfter: 3 });
 

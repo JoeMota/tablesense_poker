@@ -148,7 +148,7 @@ Qwen            -> raise to 1870  "max EV of 453.62 chips ... no reason not to r
 <div class="sub">· A 3B model on a CPU can run a live game agent if the code does routine moves and tools do the maths<br>
 · Checking and repairing answers matters as much as the prompt: legal answers 40% → 92%<br>
 · An obedient small model copies its tools' mistakes, so guard it (bluff veto, risk limits)<br>
-· Limits: 20-130 s per model call; too few hands to rank win rates</div>
+· Limits: 23 s to several minutes per model call on CPU; too few hands to rank win rates</div>
 <div class="sub" style="margin-top:36px;color:#e0a526">github.com/JoeMota/tablesense_poker</div></div>""")))
     render(cards)
     print("ok", len(cards))

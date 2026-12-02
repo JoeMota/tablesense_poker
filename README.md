@@ -31,7 +31,7 @@ No real money is involved anywhere. Real-money sites forbid bots, and the agent 
 
 The agent has to run beside the browser, all day, with no per-call cost and no game data leaving the
 machine. A 3B model in Ollama runs offline on an ordinary CPU (no GPU: Google Cloud e2-standard-8 and
-Cloud Shell's 4 vCPU). The tradeoffs are slow calls (20-130 s on CPU) and weak arithmetic. The design
+Cloud Shell's 4 vCPU). The tradeoffs are slow calls (23 s on 8 vCPUs, several minutes on a busy 4-vCPU Cloud Shell) and weak arithmetic. The design
 answers both: code plays the routine 90%+ of moves in about 50 ms and does all the maths in tools; the
 model only judges flagged close calls; every answer is checked, repaired or vetoed, and the code's move
 is the fallback. Llama 3.2 3B was tested as the alternative and produced far fewer valid answers (16%).
@@ -205,9 +205,9 @@ the 4 vCPUs, so model latencies here are 2-5x the VM's. Files: `results/pass2/`.
 | 247freepoker.com, Qwen 2.5 3B agent | 40 | +128 chips, +64 bb (+160 bb/100) | 111 decisions, 3 model calls (median 132 s), finished at the hand limit, never an illegal action |
 | 247freepoker.com, code only (after the fix) | 39 | +257 chips (+128 bb, 39 hands) | same site and settings |
 | Simulated table, Qwen 2.5 3B (seed 11) | 7 | -1,606 chips, stopped by the stop-loss | **new failure**: see below |
-| Simulated table, Qwen + bluff veto (seed 11) | pending | pending | running |
+| Simulated table, Qwen + bluff veto (seed 11) | 38 | +687 chips | first 38 hands of a simulator run with the veto on: 5 model calls, 2 model raise-bluffs vetoed (hands 7 and 26), 0 bluffs let through without bluff_analysis support |
 | Benchmark, Qwen 2.5 3B, tools + answer fix | 25 spots | 92% legal, 84% best-EV | code alone 36% best-EV |
-| Benchmark, Qwen 2.5 3B, **no tools** (ablation) | 25 spots | 100% legal, 0% best-EV | provisional (15 of 25 spots): raises or shoves all-in on every spot, 11 of 15 all-in |
+| Benchmark, Qwen 2.5 3B, **no tools** (ablation) | 25 spots | 100% legal, 8% best-EV | legal option names every time, but it raised or shoved on 24 of 25 spots (average regret 1,464 chips vs 52 for code) |
 
 **The obedient-model failure.** Once its answers were accepted, Qwen changed the code's move 3 of 3
 times in the next simulated session, each time to the option `compare_options` rated highest. All
